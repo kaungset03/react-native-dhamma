@@ -2,14 +2,15 @@ import { FlatList, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { AntDesign } from "@expo/vector-icons";
 import { BG_COLOR, PRIMARY_COLOR } from "../../constants/constants";
+import { Link } from "expo-router";
 const SearchPage = () => {
   const data = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
 
   const renderItem = ({ item }: { item: number }) => {
     return (
-      <View style={styles.listItem}>
+      <Link href={"/audiolist"} style={styles.listItem}>
         <Text>{item}</Text>
-      </View>
+      </Link>
     );
   };
 

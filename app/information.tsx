@@ -28,8 +28,8 @@ const styles = StyleSheet.create({
     gap: 5,
   },
   title: {
-    fontSize: 18,
-    fontWeight: "500",
+    fontSize: 16,
+    fontWeight: "600",
     padding: 10,
   },
   statsContainer: {
@@ -41,7 +41,7 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
   },
   stats: {
-    fontSize: 16,
+    fontSize: 14,
     fontWeight: "400",
   },
 });
