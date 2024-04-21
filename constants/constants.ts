@@ -1,0 +1,7 @@
+const PRIMARY_COLOR = "#2B2D42";
+const SECONDARY_COLOR = "#FCA311";
+const BG_COLOR = "#EDF2F4";
+export { SECONDARY_COLOR, PRIMARY_COLOR, BG_COLOR };
+
+
+//8d99ae
