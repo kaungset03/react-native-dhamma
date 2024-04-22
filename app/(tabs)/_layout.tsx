@@ -15,7 +15,7 @@ const TabLayout = () => {
         options={{
           title: "Home",
           tabBarIcon: ({ color }) => (
-            <MaterialIcons name={"home"} size={25} color={color} />
+            <MaterialIcons name={"home"} size={30} color={color} />
           ),
         }}
       />
@@ -24,7 +24,7 @@ const TabLayout = () => {
         options={{
           title: "Explore",
           tabBarIcon: ({ color }) => (
-            <MaterialIcons name={"search"} size={25} color={color} />
+            <MaterialIcons name={"search"} size={30} color={color} />
           ),
         }}
       />
@@ -33,7 +33,7 @@ const TabLayout = () => {
         options={{
           title: "Playlist",
           tabBarIcon: ({ color }) => (
-            <MaterialIcons name={"playlist-play"} size={25} color={color} />
+            <MaterialIcons name={"playlist-play"} size={30} color={color} />
           ),
         }}
       />

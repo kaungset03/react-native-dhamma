@@ -1,53 +1,95 @@
-import { SafeAreaView } from "react-native-safe-area-context";
-import { Pressable, StyleSheet, Text, View } from "react-native";
 import { Link } from "expo-router";
 import { Entypo } from "@expo/vector-icons";
+import { SafeAreaView } from "react-native-safe-area-context";
+import {
+  ActivityIndicator,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
 import {
   BG_COLOR,
   PRIMARY_COLOR,
   SECONDARY_COLOR,
 } from "../constants/constants";
+import { useEffect, useRef, useState } from "react";
+import { Audio, AVPlaybackStatus } from "expo-av";
+import PlayerControls from "../components/PlayerControls";
 
 const PlayerScreen = () => {
-  return (
-    <SafeAreaView style={styles.container}>
-      <View>
+  const soundRef = useRef<Audio.Sound>();
+  const [playbackStatus, setPlaybackStatus] = useState<AVPlaybackStatus>();
+  const [isPlaying, setIsPlaying] = useState(true);
+
+  useEffect(() => {
+    //* create a sound object with mp3 url
+    const createSoundObj = async () => {
+      await Audio.setAudioModeAsync({
+        playThroughEarpieceAndroid: true,
+        staysActiveInBackground: true,
+      });
+      const { sound } = await Audio.Sound.createAsync(
+        require("../assets/sample-15s.mp3"),
+        { shouldPlay: true },
+        (e) => {
+          if (e.isLoaded && e.didJustFinish) {
+            soundRef.current?.setPositionAsync(0);
+            togglePlayPauseSound();
+          }
+          setPlaybackStatus(e);
+        },
+        false
+      );
+      soundRef.current = sound;
+      await soundRef.current.playAsync();
+    };
+    createSoundObj();
+    return () => {
+      if (soundRef.current) soundRef.current.unloadAsync();
+    };
+  }, []);
+
+  const togglePlayPauseSound = async () => {
+    if (soundRef.current) {
+      isPlaying
+        ? await soundRef.current.pauseAsync()
+        : await soundRef.current.playAsync();
+      setIsPlaying((prev) => !prev);
+    }
+  };
+
+  if (playbackStatus && playbackStatus.isLoaded) {
+    return (
+      <SafeAreaView style={styles.container}>
         <Link href={".."} asChild>
           <Pressable style={styles.btn}>
             <Entypo name="chevron-left" size={25} />
           </Pressable>
         </Link>
-      </View>
-      <View style={styles.infoContainer}>
-        <View style={styles.img} />
-        <View style={styles.speakerContainer}>
-          <Text style={styles.title}>How to do this in react - 0</Text>
-          <Text>John Doe</Text>
+        <View style={styles.player}>
+          <View style={styles.infoContainer}>
+            <View style={styles.img} />
+            <View style={styles.speakerContainer}>
+              <Text style={styles.title}>How to do this in react - 0</Text>
+              <Text>John Doe</Text>
+            </View>
+          </View>
+          <PlayerControls
+            currentPos={playbackStatus.positionMillis}
+            totalDur={playbackStatus.durationMillis}
+            togglePlayPause={togglePlayPauseSound}
+            isPlaying={isPlaying}
+          />
         </View>
-      </View>
-      <View style={styles.controlContainer}>
-        <View style={[styles.rowFlex, styles.timelineContainer]}>
-          <Text>03:45</Text>
-          <Text>37:04</Text>
-        </View>
-        <View style={styles.slider} />
-        <View style={[styles.rowFlex, styles.btnContainer]}>
-          <Pressable style={styles.btn}>
-            <Entypo
-              name="controller-jump-to-start"
-              size={25}
-              color={PRIMARY_COLOR}
-            />
-          </Pressable>
-          <Pressable style={styles.btn}>
-            <Entypo name="controller-play" size={25} color={PRIMARY_COLOR} />
-          </Pressable>
-          <Pressable style={styles.btn}>
-            <Entypo name="controller-next" size={25} color={PRIMARY_COLOR} />
-          </Pressable>
-        </View>
-      </View>
-    </SafeAreaView>
+      </SafeAreaView>
+    );
+  }
+
+  return (
+    <View style={[styles.container, styles.loader]}>
+      <ActivityIndicator size={35} color={PRIMARY_COLOR} />
+    </View>
   );
 };
 export default PlayerScreen;
@@ -56,11 +98,18 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
   },
+  loader: {
+    justifyContent: "center",
+    alignItems: "center",
+  },
   container: {
     flex: 1,
     backgroundColor: BG_COLOR,
     padding: 12,
-    justifyContent: "space-between"
+  },
+  player: {
+    flex: 1,
+    justifyContent: "space-around",
   },
   btn: {
     borderWidth: 1,
@@ -88,20 +137,5 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 16,
     fontWeight: "bold",
-  },
-  slider: {
-    width: "100%",
-    height: 3,
-    backgroundColor: SECONDARY_COLOR,
-  },
-  controlContainer: {
-    gap: 12,
-  },
-  timelineContainer: {
-    justifyContent: "space-between",
-  },
-  btnContainer: {
-    marginVertical: 15,
-    justifyContent: "space-around",
   },
 });

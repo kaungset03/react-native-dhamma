@@ -10,7 +10,7 @@ const audiolist = () => {
       <Link href={"/player"} asChild>
         <Pressable style={styles.listItem}>
           <View style={styles.infoContainer}>
-            <AntDesign name="playcircleo" size={25} />
+            <AntDesign name="playcircleo" size={35} />
             <View style={styles.info}>
               <Text style={styles.title}>
                 How to do this in react - {item}.
@@ -96,6 +96,7 @@ const styles = StyleSheet.create({
     alignItems: "flex-start",
   },
   title: {
+    fontSize: 16,
     fontWeight: "bold",
   },
   listItem: {
