@@ -1,10 +1,10 @@
 import { StyleSheet, Text, View } from "react-native";
-const CustomBotTabBar = () => {
+const FullscreenPlayer = () => {
   return (
     <View>
-      <Text>CustomBotTabBar</Text>
+      <Text>FullscreenPlayer</Text>
     </View>
   );
 };
-export default CustomBotTabBar;
+export default FullscreenPlayer;
 const styles = StyleSheet.create({});

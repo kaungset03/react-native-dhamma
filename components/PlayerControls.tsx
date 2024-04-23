@@ -1,8 +1,8 @@
 import Slider from "@react-native-community/slider";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { PRIMARY_COLOR, SECONDARY_COLOR } from "../constants/constants";
-import { formatTime } from "../constants/helpers";
+import { PRIMARY_COLOR } from "../constants/constants";
+import { formatTime } from "../helpers";
 
 type PlayerControlsProps = {
   currentPos: number;
@@ -21,7 +21,7 @@ const PlayerControls = ({
   isPlaying,
   isMuted,
   toggleMute,
-  playFormPos
+  playFormPos,
 }: PlayerControlsProps) => {
   return (
     <View style={styles.controlContainer}>

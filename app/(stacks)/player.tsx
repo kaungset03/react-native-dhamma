@@ -1,13 +1,5 @@
-import { Link } from "expo-router";
-import { Entypo } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
-import {
-  ActivityIndicator,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
+import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 import { useEffect, useRef, useState } from "react";
 import {
   Audio,
@@ -21,6 +13,7 @@ import {
   SECONDARY_COLOR,
 } from "../../constants/constants";
 import PlayerControls from "../../components/PlayerControls";
+import BackCircleBtn from "../../components/ui/BackCIrcleBtn";
 
 const PlayerScreen = () => {
   const soundRef = useRef<Audio.Sound>();
@@ -40,7 +33,7 @@ const PlayerScreen = () => {
       });
       const { sound } = await Audio.Sound.createAsync(
         require("../../assets/good-night.mp3"),
-        { shouldPlay: true, volume: 1, isMuted: false },
+        { shouldPlay: true, volume: 1, isMuted: false, audioPan: -1 },
         (e) => {
           if (e.isLoaded && e.didJustFinish) {
             soundRef.current?.replayAsync();
@@ -86,11 +79,7 @@ const PlayerScreen = () => {
   if (playbackStatus && playbackStatus.isLoaded) {
     return (
       <SafeAreaView style={styles.container}>
-        <Link href={".."} asChild>
-          <Pressable style={styles.btn}>
-            <Entypo name="chevron-left" size={25} color={PRIMARY_COLOR} />
-          </Pressable>
-        </Link>
+        <BackCircleBtn />
         <View style={styles.player}>
           <View style={styles.infoContainer}>
             <View style={styles.img} />
@@ -137,13 +126,6 @@ const styles = StyleSheet.create({
   player: {
     flex: 1,
     justifyContent: "space-around",
-  },
-  btn: {
-    borderWidth: 1,
-    borderColor: PRIMARY_COLOR,
-    alignSelf: "flex-start",
-    padding: 8,
-    borderRadius: 25,
   },
   img: {
     width: "75%",

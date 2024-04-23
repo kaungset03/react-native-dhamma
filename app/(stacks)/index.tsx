@@ -1,11 +1,43 @@
 import { FlatList, StyleSheet, Text, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { AntDesign } from "@expo/vector-icons";
 import { Link } from "expo-router";
 import { BG_COLOR, PRIMARY_COLOR } from "../../constants/constants";
+import BlankFooter from "../../components/ui/BlankFooter";
+import Animated, {
+  Extrapolation,
+  interpolate,
+  useAnimatedScrollHandler,
+  useAnimatedStyle,
+  useSharedValue,
+} from "react-native-reanimated";
 
 const SearchPage = () => {
-  const data = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
+  const scrollY = useSharedValue(0);
+
+  const scrollHandler = useAnimatedScrollHandler((e) => {
+    "use worklet";
+    scrollY.value = e.contentOffset.y;
+  });
+
+  const animatedStyles = useAnimatedStyle(() => ({
+    height: interpolate(scrollY.value, [0, 140], [140, 0], Extrapolation.CLAMP),
+    opacity: interpolate(scrollY.value, [0, 80], [1, 0], Extrapolation.CLAMP),
+  }));
+
+  const animatedTY = useAnimatedStyle(() => ({
+    transform: [
+      {
+        translateY: interpolate(
+          scrollY.value,
+          [0, 140],
+          [0, -60],
+          Extrapolation.CLAMP
+        ),
+      },
+    ],
+  }));
+
+  const data = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14];
 
   const renderItem = ({ item }: { item: number }) => {
     return (
@@ -15,40 +47,31 @@ const SearchPage = () => {
     );
   };
 
-  const footer = () => {
-    return (
-      <>
-        <View style={styles.footer} />
-        <View style={styles.footer} />
-      </>
-    );
-  };
-
   return (
-    <SafeAreaView style={styles.main}>
-      <View style={styles.container}>
-        <View style={styles.rowFlex}>
-          <Text style={styles.title}>Search</Text>
-          <Link href={"/information"}>
-            <AntDesign name="infocirlce" size={25} />
-          </Link>
-        </View>
+    <View style={styles.main}>
+      <Animated.View style={[styles.contents, animatedTY]}>
         <View style={styles.box}>
           <AntDesign name="search1" size={25} color={"black"} />
           <Text style={styles.text}>Search</Text>
         </View>
-        <FlatList
+        <Animated.FlatList
           data={data}
+          onScroll={scrollHandler}
           renderItem={renderItem}
-          ListFooterComponent={footer}
+          contentContainerStyle={{ gap: 5 }}
+          ListFooterComponent={() => <BlankFooter number={2} />}
           showsVerticalScrollIndicator={false}
-          columnWrapperStyle={{ gap: 5 }}
-          contentContainerStyle={{ gap: 5, padding: 10 }}
-          numColumns={2}
+          numColumns={1}
           keyExtractor={(item) => `${item}`}
         />
-      </View>
-    </SafeAreaView>
+      </Animated.View>
+      <Animated.View style={[styles.rowFlex, animatedStyles]}>
+        <Text style={styles.title}>Search</Text>
+        <Link href={"/information"}>
+          <AntDesign name="infocirlce" size={25} />
+        </Link>
+      </Animated.View>
+    </View>
   );
 };
 export default SearchPage;
@@ -57,14 +80,20 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: BG_COLOR,
   },
-  container: {
-    gap: 15,
-  },
   rowFlex: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
     flexDirection: "row",
-    alignItems: "center",
     justifyContent: "space-between",
-    padding: 10,
+    alignItems: "center",
+    paddingHorizontal: 10,
+  },
+  contents: {
+    paddingTop: 120,
+    paddingHorizontal: 10,
+    gap: 10,
   },
   title: {
     fontSize: 26,
@@ -72,7 +101,6 @@ const styles = StyleSheet.create({
     color: PRIMARY_COLOR,
   },
   box: {
-    marginHorizontal: 10,
     flexDirection: "row",
     alignItems: "center",
     borderWidth: 1,
@@ -86,15 +114,11 @@ const styles = StyleSheet.create({
     color: PRIMARY_COLOR,
   },
   listItem: {
-    width: "50%",
-    aspectRatio: 2 / 1,
+    width: "100%",
+    aspectRatio: 4 / 1,
     backgroundColor: PRIMARY_COLOR,
-    borderRadius: 8,
+    borderRadius: 10,
     justifyContent: "center",
     alignItems: "center",
-  },
-  footer: {
-    width: "50%",
-    height: 65,
   },
 });
