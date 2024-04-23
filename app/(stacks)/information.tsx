@@ -1,6 +1,7 @@
 import { StyleSheet, Text, View } from "react-native";
 import { Entypo } from "@expo/vector-icons";
-import { BG_COLOR } from "../constants/constants";
+import { BG_COLOR } from "../../constants/constants";
+
 const SettingPage = () => {
   return (
     <View style={styles.container}>

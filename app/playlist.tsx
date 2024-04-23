@@ -1,5 +1,6 @@
 import { StyleSheet, Text, View } from "react-native";
-import { PRIMARY_COLOR } from "../../constants/constants";
+import { BG_COLOR } from "../constants/constants";
+
 const PlaylistScreen = () => {
   return (
     <View style={styles.container}>
@@ -13,6 +14,6 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: "#edf2f4",
+    backgroundColor: BG_COLOR,
   },
 });

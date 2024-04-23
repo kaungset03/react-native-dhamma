@@ -8,34 +8,42 @@ import {
   Text,
   View,
 } from "react-native";
+import { useEffect, useRef, useState } from "react";
+import {
+  Audio,
+  AVPlaybackStatus,
+  InterruptionModeAndroid,
+  InterruptionModeIOS,
+} from "expo-av";
 import {
   BG_COLOR,
   PRIMARY_COLOR,
   SECONDARY_COLOR,
-} from "../constants/constants";
-import { useEffect, useRef, useState } from "react";
-import { Audio, AVPlaybackStatus } from "expo-av";
-import PlayerControls from "../components/PlayerControls";
+} from "../../constants/constants";
+import PlayerControls from "../../components/PlayerControls";
 
 const PlayerScreen = () => {
   const soundRef = useRef<Audio.Sound>();
   const [playbackStatus, setPlaybackStatus] = useState<AVPlaybackStatus>();
   const [isPlaying, setIsPlaying] = useState(true);
-
+  const [isMuted, setIsMuted] = useState(false);
   useEffect(() => {
     //* create a sound object with mp3 url
     const createSoundObj = async () => {
       await Audio.setAudioModeAsync({
-        playThroughEarpieceAndroid: true,
         staysActiveInBackground: true,
+        playsInSilentModeIOS: true,
+        interruptionModeIOS: InterruptionModeIOS.DuckOthers,
+        interruptionModeAndroid: InterruptionModeAndroid.DuckOthers,
+        shouldDuckAndroid: true,
+        playThroughEarpieceAndroid: true,
       });
       const { sound } = await Audio.Sound.createAsync(
-        require("../assets/sample-15s.mp3"),
-        { shouldPlay: true },
+        require("../../assets/good-night.mp3"),
+        { shouldPlay: true, volume: 1, isMuted: false },
         (e) => {
           if (e.isLoaded && e.didJustFinish) {
-            soundRef.current?.setPositionAsync(0);
-            togglePlayPauseSound();
+            soundRef.current?.replayAsync();
           }
           setPlaybackStatus(e);
         },
@@ -46,7 +54,9 @@ const PlayerScreen = () => {
     };
     createSoundObj();
     return () => {
-      if (soundRef.current) soundRef.current.unloadAsync();
+      if (soundRef.current) {
+        soundRef.current.unloadAsync();
+      }
     };
   }, []);
 
@@ -59,12 +69,26 @@ const PlayerScreen = () => {
     }
   };
 
+  const toggleMute = async () => {
+    if (soundRef.current) {
+      const updated = !isMuted;
+      setIsMuted(updated);
+      await soundRef.current.setIsMutedAsync(updated);
+    }
+  };
+
+  const playFromCertainPos = async (x: number) => {
+    if (soundRef.current) {
+      await soundRef.current.setPositionAsync(x);
+    }
+  };
+
   if (playbackStatus && playbackStatus.isLoaded) {
     return (
       <SafeAreaView style={styles.container}>
         <Link href={".."} asChild>
           <Pressable style={styles.btn}>
-            <Entypo name="chevron-left" size={25} />
+            <Entypo name="chevron-left" size={25} color={PRIMARY_COLOR} />
           </Pressable>
         </Link>
         <View style={styles.player}>
@@ -80,6 +104,9 @@ const PlayerScreen = () => {
             totalDur={playbackStatus.durationMillis}
             togglePlayPause={togglePlayPauseSound}
             isPlaying={isPlaying}
+            isMuted={isMuted}
+            toggleMute={toggleMute}
+            playFormPos={playFromCertainPos}
           />
         </View>
       </SafeAreaView>

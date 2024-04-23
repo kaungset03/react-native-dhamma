@@ -1,24 +1,34 @@
-import { Stack } from "expo-router";
-import ExpoStatusBar from "expo-status-bar/build/ExpoStatusBar";
-import { BG_COLOR } from "../constants/constants";
+import { Tabs } from "expo-router";
+import { MaterialIcons } from "@expo/vector-icons";
 
-const AppLayout = () => {
+const TabLayout = () => {
   return (
-    <>
-      <ExpoStatusBar backgroundColor={BG_COLOR} />
-
-      <Stack
-        screenOptions={{ headerShown: false, animation: "slide_from_bottom" }}
-      >
-        <Stack.Screen name="player" />
-        <Stack.Screen name="audiolist" />
-        <Stack.Screen name="(tabs)" />
-        <Stack.Screen
-          name="information"
-          options={{ headerShown: true, headerTitle: "Information" }}
-        />
-      </Stack>
-    </>
+    <Tabs
+      screenOptions={{
+        tabBarActiveTintColor: "black",
+        headerShown: false,
+      }}
+      initialRouteName="(stacks)"
+    >
+      <Tabs.Screen
+        name="(stacks)"
+        options={{
+          title: "Explore",
+          tabBarIcon: ({ color }) => (
+            <MaterialIcons name={"search"} size={30} color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="playlist"
+        options={{
+          title: "Playlist",
+          tabBarIcon: ({ color }) => (
+            <MaterialIcons name={"playlist-play"} size={30} color={color} />
+          ),
+        }}
+      />
+    </Tabs>
   );
 };
-export default AppLayout;
+export default TabLayout;

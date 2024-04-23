@@ -1,8 +1,9 @@
 import { FlatList, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { AntDesign } from "@expo/vector-icons";
-import { BG_COLOR, PRIMARY_COLOR } from "../../constants/constants";
 import { Link } from "expo-router";
+import { BG_COLOR, PRIMARY_COLOR } from "../../constants/constants";
+
 const SearchPage = () => {
   const data = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
 
@@ -26,7 +27,12 @@ const SearchPage = () => {
   return (
     <SafeAreaView style={styles.main}>
       <View style={styles.container}>
-        <Text style={styles.title}>Search</Text>
+        <View style={styles.rowFlex}>
+          <Text style={styles.title}>Search</Text>
+          <Link href={"/information"}>
+            <AntDesign name="infocirlce" size={25} />
+          </Link>
+        </View>
         <View style={styles.box}>
           <AntDesign name="search1" size={25} color={"black"} />
           <Text style={styles.text}>Search</Text>
@@ -39,6 +45,7 @@ const SearchPage = () => {
           columnWrapperStyle={{ gap: 5 }}
           contentContainerStyle={{ gap: 5, padding: 10 }}
           numColumns={2}
+          keyExtractor={(item) => `${item}`}
         />
       </View>
     </SafeAreaView>
@@ -53,11 +60,15 @@ const styles = StyleSheet.create({
   container: {
     gap: 15,
   },
+  rowFlex: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    padding: 10,
+  },
   title: {
     fontSize: 26,
     fontWeight: "bold",
-    paddingHorizontal: 10,
-    paddingTop: 25,
     color: PRIMARY_COLOR,
   },
   box: {
@@ -84,6 +95,6 @@ const styles = StyleSheet.create({
   },
   footer: {
     width: "50%",
-    height: 70,
+    height: 65,
   },
 });

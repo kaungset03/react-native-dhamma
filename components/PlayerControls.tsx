@@ -1,13 +1,17 @@
+import Slider from "@react-native-community/slider";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import { Entypo } from "@expo/vector-icons";
+import { Ionicons } from "@expo/vector-icons";
 import { PRIMARY_COLOR, SECONDARY_COLOR } from "../constants/constants";
-import { formatTime } from "../helpers";
+import { formatTime } from "../constants/helpers";
 
 type PlayerControlsProps = {
   currentPos: number;
   totalDur: number | undefined;
   togglePlayPause: () => void;
   isPlaying: boolean;
+  isMuted: boolean;
+  toggleMute: () => void;
+  playFormPos: (x: number) => void;
 };
 
 const PlayerControls = ({
@@ -15,31 +19,44 @@ const PlayerControls = ({
   totalDur,
   togglePlayPause,
   isPlaying,
+  isMuted,
+  toggleMute,
+  playFormPos
 }: PlayerControlsProps) => {
   return (
     <View style={styles.controlContainer}>
       <View style={[styles.rowFlex, styles.timelineContainer]}>
-        <Text>{formatTime(currentPos)}</Text>
-        <Text>{formatTime(totalDur)}</Text>
+        <View style={[styles.rowFlex, styles.controlContainer]}>
+          <Text>{formatTime(currentPos)} /</Text>
+          <Text>{formatTime(totalDur)}</Text>
+        </View>
+        <Pressable onPress={toggleMute}>
+          <Ionicons name={isMuted ? "volume-mute" : "volume-high"} size={20} />
+        </Pressable>
       </View>
-      <View style={styles.slider} />
+      <Slider
+        style={{ width: "100%" }}
+        minimumValue={0}
+        maximumValue={totalDur}
+        value={currentPos}
+        onSlidingComplete={playFormPos}
+        minimumTrackTintColor={PRIMARY_COLOR}
+        maximumTrackTintColor={"gray"}
+        thumbTintColor={PRIMARY_COLOR}
+      />
       <View style={[styles.rowFlex, styles.btnContainer]}>
         <Pressable style={styles.btn}>
-          <Entypo
-            name="controller-jump-to-start"
-            size={30}
-            color={PRIMARY_COLOR}
-          />
+          <Ionicons name="play-skip-back" size={30} color={PRIMARY_COLOR} />
         </Pressable>
         <Pressable onPress={togglePlayPause} style={styles.btn}>
-          <Entypo
-            name={isPlaying ? "controller-paus" : "controller-play"}
+          <Ionicons
+            name={isPlaying ? "pause" : "play"}
             size={30}
             color={PRIMARY_COLOR}
           />
         </Pressable>
         <Pressable style={styles.btn}>
-          <Entypo name="controller-next" size={30} color={PRIMARY_COLOR} />
+          <Ionicons name="play-skip-forward" size={30} color={PRIMARY_COLOR} />
         </Pressable>
       </View>
     </View>
@@ -51,19 +68,15 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
   },
-  slider: {
-    width: "100%",
-    height: 3,
-    backgroundColor: SECONDARY_COLOR,
-  },
   controlContainer: {
-    gap: 15,
+    gap: 5,
   },
   timelineContainer: {
     justifyContent: "space-between",
+    paddingHorizontal: 15,
   },
   btnContainer: {
-    marginTop: 25,
+    marginTop: 35,
     justifyContent: "space-around",
   },
   btn: {
