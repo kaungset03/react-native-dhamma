@@ -14,8 +14,10 @@ import {
 } from "../../constants/constants";
 import PlayerControls from "../../components/PlayerControls";
 import BackCircleBtn from "../../components/ui/BackCIrcleBtn";
+import useAppContext from "../../context/AppContext";
 
-const PlayerScreen = () => {
+const Player = () => {
+  const { selectedTrack } = useAppContext();  
   const soundRef = useRef<Audio.Sound>();
   const [playbackStatus, setPlaybackStatus] = useState<AVPlaybackStatus>();
   const [isPlaying, setIsPlaying] = useState(true);
@@ -31,19 +33,23 @@ const PlayerScreen = () => {
         shouldDuckAndroid: true,
         playThroughEarpieceAndroid: true,
       });
-      const { sound } = await Audio.Sound.createAsync(
-        require("../../assets/good-night.mp3"),
-        { shouldPlay: true, volume: 1, isMuted: false, audioPan: -1 },
-        (e) => {
-          if (e.isLoaded && e.didJustFinish) {
-            soundRef.current?.replayAsync();
-          }
-          setPlaybackStatus(e);
-        },
-        false
-      );
-      soundRef.current = sound;
-      await soundRef.current.playAsync();
+      try {
+        const { sound } = await Audio.Sound.createAsync(
+          { uri: selectedTrack?.url || "" },
+          { shouldPlay: true, volume: 1, isMuted: false, audioPan: -1 },
+          (e) => {
+            if (e.isLoaded && e.didJustFinish) {
+              soundRef.current?.replayAsync();
+            }
+            setPlaybackStatus(e);
+          },
+          true
+        );
+        soundRef.current = sound;
+        await soundRef.current.playAsync();
+      } catch (error) {
+        console.log("error in sound obj");
+      }
     };
     createSoundObj();
     return () => {
@@ -84,7 +90,7 @@ const PlayerScreen = () => {
           <View style={styles.infoContainer}>
             <View style={styles.img} />
             <View style={styles.speakerContainer}>
-              <Text style={styles.title}>How to do this in react - 0</Text>
+              <Text style={styles.title}>{selectedTrack?.name}</Text>
               <Text>John Doe</Text>
             </View>
           </View>
@@ -108,7 +114,7 @@ const PlayerScreen = () => {
     </View>
   );
 };
-export default PlayerScreen;
+export default Player;
 const styles = StyleSheet.create({
   rowFlex: {
     flexDirection: "row",

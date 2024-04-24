@@ -5,12 +5,20 @@ export const formatTime = (millis: number | undefined) => {
     const minutes = Math.floor((totalSeconds % 3600) / 60);
     const seconds = totalSeconds % 60;
 
+    const formattedHours = hours.toString().padStart(2, "0");
+    const formattedMinutes = minutes.toString().padStart(2, "0");
     const formattedSeconds = seconds.toString().padStart(2, "0");
-
-    if (hours > 0) {
-      return `${hours}:${minutes}:${formattedSeconds}`;
+    if(hours > 0){
+      return `${formattedHours}:${formattedMinutes}:${formattedSeconds}`;
     }
-    return `${minutes}:${formattedSeconds}`;
+    return `${formattedMinutes}:${formattedSeconds}`;
+    
   }
   return "00:00";
 };
+
+// // album
+// FupaKiauCMoHifxIz1uH
+
+// //speaker
+// chsvgQdzRQ5uPrLCuQGK

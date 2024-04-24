@@ -7,11 +7,13 @@ const StackLayout = () => {
         headerShown: false,
         presentation: "card",
         animation: "slide_from_bottom",
+        animationDuration: 300,
       }}
     >
       <Stack.Screen name="index" />
-      <Stack.Screen name="audiolist" />
       <Stack.Screen name="player" />
+      <Stack.Screen name="albums/[id]" />
+      <Stack.Screen name="search" />
       <Stack.Screen name="information" options={{ headerShown: true }} />
     </Stack>
   );

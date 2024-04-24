@@ -1,23 +1,17 @@
-import { FlatList, StyleSheet, Text, View } from "react-native";
-import { AntDesign } from "@expo/vector-icons";
-import { Link } from "expo-router";
-import { BG_COLOR, PRIMARY_COLOR } from "../../constants/constants";
-import BlankFooter from "../../components/ui/BlankFooter";
 import Animated, {
   Extrapolation,
   interpolate,
-  useAnimatedScrollHandler,
   useAnimatedStyle,
   useSharedValue,
 } from "react-native-reanimated";
+import { Pressable, StyleSheet, Text, View } from "react-native";
+import { AntDesign } from "@expo/vector-icons";
+import { Link } from "expo-router";
+import { BG_COLOR, PRIMARY_COLOR } from "../../constants/constants";
+import AlbumsList from "../../components/AlbumsList";
 
 const SearchPage = () => {
   const scrollY = useSharedValue(0);
-
-  const scrollHandler = useAnimatedScrollHandler((e) => {
-    "use worklet";
-    scrollY.value = e.contentOffset.y;
-  });
 
   const animatedStyles = useAnimatedStyle(() => ({
     height: interpolate(scrollY.value, [0, 140], [140, 0], Extrapolation.CLAMP),
@@ -37,33 +31,16 @@ const SearchPage = () => {
     ],
   }));
 
-  const data = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14];
-
-  const renderItem = ({ item }: { item: number }) => {
-    return (
-      <Link href={"/audiolist"} style={styles.listItem}>
-        <Text>{item}</Text>
-      </Link>
-    );
-  };
-
   return (
     <View style={styles.main}>
       <Animated.View style={[styles.contents, animatedTY]}>
-        <View style={styles.box}>
-          <AntDesign name="search1" size={25} color={"black"} />
-          <Text style={styles.text}>Search</Text>
-        </View>
-        <Animated.FlatList
-          data={data}
-          onScroll={scrollHandler}
-          renderItem={renderItem}
-          contentContainerStyle={{ gap: 5 }}
-          ListFooterComponent={() => <BlankFooter number={2} />}
-          showsVerticalScrollIndicator={false}
-          numColumns={1}
-          keyExtractor={(item) => `${item}`}
-        />
+        <Link href={"/search"} asChild>
+          <Pressable style={styles.box}>
+            <AntDesign name="search1" size={25} color={"black"} />
+            <Text style={styles.text}>Search</Text>
+          </Pressable>
+        </Link>
+        <AlbumsList scrollY={scrollY} />
       </Animated.View>
       <Animated.View style={[styles.rowFlex, animatedStyles]}>
         <Text style={styles.title}>Search</Text>
@@ -112,13 +89,5 @@ const styles = StyleSheet.create({
   text: {
     fontSize: 18,
     color: PRIMARY_COLOR,
-  },
-  listItem: {
-    width: "100%",
-    aspectRatio: 4 / 1,
-    backgroundColor: PRIMARY_COLOR,
-    borderRadius: 10,
-    justifyContent: "center",
-    alignItems: "center",
   },
 });
