@@ -8,6 +8,7 @@ export type Speaker = {
 export type Album = {
   id: string;
   name: string;
+  speaker_name: string;
   speaker_id: string;
   created_at: {
     nanoseconds: string;
@@ -23,5 +24,6 @@ export type Track = {
   duration: string;
   album_id: string;
   speaker_id: string;
+  speaker_name: string;
   created_at: string;
 };

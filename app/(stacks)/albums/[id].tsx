@@ -4,15 +4,17 @@ import Animated, {
   useAnimatedStyle,
   useSharedValue,
 } from "react-native-reanimated";
+import { useLocalSearchParams } from "expo-router";
 import { StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { BG_COLOR, PRIMARY_COLOR } from "../../../constants/constants";
 import BackCircleBtn from "../../../components/ui/BackCIrcleBtn";
 import TracksList from "../../../components/TracksList";
-import { useLocalSearchParams } from "expo-router";
+import useGetAlbumInfo from "../../../hooks/useGetAlbumInfo";
 
 const Album = () => {
   const { id } = useLocalSearchParams();
+  const { data } = useGetAlbumInfo(id as string);
   const scrollY = useSharedValue(0);
 
   const animatedStyles = useAnimatedStyle(() => ({
@@ -47,21 +49,15 @@ const Album = () => {
           textBreakStrategy="simple"
           style={[styles.headerText, animatedOpacity]}
         >
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Quod,
-          inventore?
+          {data?.name}
         </Animated.Text>
         <View />
       </View>
       <Animated.View style={[styles.infoContainer, animatedStyles]}>
         <View style={styles.img} />
-        <View style={styles.speakerContainer}>
-          <Text style={[styles.title, styles.speaker]}>
-            Lorem ipsum, dolor sit amet consectetur adipisicing elit.
-          </Text>
-          <Text style={styles.speaker}>Lorem, ipsum.</Text>
-        </View>
+        <Text style={styles.speaker}>{data?.name}</Text>
       </Animated.View>
-      <TracksList id={id as string} scrollY={scrollY}/>
+      <TracksList id={id as string} scrollY={scrollY} />
     </SafeAreaView>
   );
 };
@@ -88,10 +84,6 @@ const styles = StyleSheet.create({
     top: 90,
     gap: 8,
   },
-  speakerContainer: {
-    gap: 3,
-    alignItems: "center",
-  },
   img: {
     width: 120,
     height: 120,
@@ -101,9 +93,6 @@ const styles = StyleSheet.create({
   speaker: {
     fontSize: 16,
     paddingHorizontal: 5,
-  },
-  title: {
-    fontWeight: "bold",
     textAlign: "center",
     color: PRIMARY_COLOR,
   },

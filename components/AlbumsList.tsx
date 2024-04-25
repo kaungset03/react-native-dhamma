@@ -1,8 +1,5 @@
-import Animated, {
-  SharedValue,
-  useAnimatedScrollHandler,
-} from "react-native-reanimated";
 import { Link } from "expo-router";
+import { FlashList } from "@shopify/flash-list";
 import {
   ActivityIndicator,
   Pressable,
@@ -15,67 +12,63 @@ import { Album } from "../types/types";
 import BlankFooter from "./ui/BlankFooter";
 import useGetAllAlbums from "../hooks/useGetAllAlbums";
 
-type AlbumsListProps = {
-  scrollY: SharedValue<number>;
-};
-
-const AlbumsList = ({ scrollY }: AlbumsListProps) => {
-  const { data: albums, isLoading } = useGetAllAlbums();
-  const scrollHandler = useAnimatedScrollHandler((e) => {
-    "use worklet";
-    scrollY.value = e.contentOffset.y;
-  });
+const AlbumsList = () => {
+  const { data, isLoading } = useGetAllAlbums();
   const renderItem = ({ item }: { item: Album }) => {
     return (
-      <Link href={`albums/${item.id}`} asChild>
-        <Pressable style={styles.listItem}>
-          <Text style={styles.title}>{item.name}</Text>
-        </Pressable>
-      </Link>
+      <View style={styles.listItem}>
+        <Link href={`/albums/${item.id}`} asChild>
+          <Pressable style={styles.innerItem}>
+            <Text style={styles.listText}>{item.name}</Text>
+          </Pressable>
+        </Link>
+      </View>
     );
   };
 
-  
   if (isLoading) {
     return (
-      <View style={styles.container}>
+      <View style={styles.loader}>
         <ActivityIndicator size={30} color={PRIMARY_COLOR} />
       </View>
     );
   }
 
-  if (albums) {
+  if (data) {
     return (
-      <Animated.FlatList
-        data={albums}
-        onScroll={scrollHandler}
+      <FlashList
+        data={data}
+        estimatedItemSize={200}
         renderItem={renderItem}
-        contentContainerStyle={{ gap: 3 }}
-        ListFooterComponent={BlankFooter}
+        numColumns={2}
         showsVerticalScrollIndicator={false}
-        numColumns={1}
+        ListFooterComponent={BlankFooter}
       />
     );
   }
 };
 export default AlbumsList;
 const styles = StyleSheet.create({
-  container: {
-    justifyContent: "center",
-    alignItems: "center",
-    paddingTop: 10,
-  },
   listItem: {
     width: "100%",
-    aspectRatio: 4 / 1,
-    backgroundColor: PRIMARY_COLOR,
-    borderRadius: 10,
-    padding: 10,
-    justifyContent: "center",
+    aspectRatio: 1 / 1,
+    padding: 3,
   },
-  title: {
+  innerItem: {
+    width: "100%",
+    height: "100%",
+    backgroundColor: PRIMARY_COLOR,
+    padding: 10,
+    justifyContent: "flex-end",
+    alignItems: "flex-start",
+    borderRadius: 5,
+  },
+  listText: {
     color: BG_COLOR,
     fontSize: 16,
-    fontWeight: "400",
+    fontWeight: "500",
+  },
+  loader: {
+    marginTop: 25,
   },
 });

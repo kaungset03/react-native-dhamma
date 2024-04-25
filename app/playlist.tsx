@@ -1,19 +1,18 @@
 import { StyleSheet, Text, View } from "react-native";
 import { BG_COLOR } from "../constants/constants";
-
-const PlaylistScreen = () => {
+const playlist = () => {
   return (
     <View style={styles.container}>
-      <Text>Coming Soon xD</Text>
+      <Text>coming soon xD</Text>
     </View>
   );
 };
-export default PlaylistScreen;
+export default playlist;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: BG_COLOR,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: BG_COLOR,
   },
 });

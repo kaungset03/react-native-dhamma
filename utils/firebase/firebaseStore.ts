@@ -1,6 +1,7 @@
 import {
   collection,
   doc,
+  getDoc,
   getDocs,
   orderBy,
   query,
@@ -15,24 +16,32 @@ export const getAllAlbums = async () => {
     orderBy("created_at", "desc")
   );
   try {
-    let data: Album[] = [];
     const querySnapshot = await getDocs(queryRef);
-    querySnapshot.forEach((doc) => {
-      data.push({
-        id: doc.id,
-        ...doc.data(),
-      } as Album);
-    });
-    return data;
+    const data = querySnapshot.docs.map((doc) => ({
+      id: doc.id,
+      ...doc.data(),
+    }));
+    return data as Album[];
   } catch (error) {
     throw new Error("error");
+  }
+};
+
+export const getAlbumInfoById = async (albumId: string) => {
+  const queryRef = doc(FIRESTORE_DB, "albums", albumId);
+  try {
+    const docSnap = await getDoc(queryRef);
+    if (docSnap.exists()) return { id: docSnap.id, ...docSnap.data() } as Album;
+    throw new Error("Data doesn't exist.");
+  } catch (error) {
+    throw new Error("An expected error.");
   }
 };
 
 export const getTracksByAlbum = async (albumId: string) => {
   const queryRef = query(
     collection(FIRESTORE_DB, "tracks"),
-    where("album_id", "==", albumId),
+    where("album_id", "==", albumId)
   );
   try {
     const querySnapshot = await getDocs(queryRef);

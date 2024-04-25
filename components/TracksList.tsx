@@ -3,7 +3,6 @@ import Animated, {
   useAnimatedScrollHandler,
 } from "react-native-reanimated";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import { Link, router } from "expo-router";
 import { PRIMARY_COLOR } from "../constants/constants";
 import { type Track } from "../types/types";
 import BlankFooter from "./ui/BlankFooter";
@@ -26,13 +25,15 @@ const TracksList = ({ scrollY, id }: TracksListProps) => {
 
   const selectTrackPlay = (id: string, name: string, url: string) => {
     setSelectedTrack({ id, name, url });
-    router.navigate("/player");
   };
 
   const renderItem = ({ item, index }: { item: Track; index: number }) => {
-    const { id, name, url, duration, speaker_id } = item;
+    const { id, name, url, duration, speaker_name } = item;
     return (
-      <Pressable style={styles.listItem} onPress={() => selectTrackPlay(id, name, url)}>
+      <Pressable
+        style={styles.listItem}
+        onPress={() => selectTrackPlay(id, name, url)}
+      >
         <View style={styles.info}>
           <Text style={[styles.title, styles.track]}>{index + 1}</Text>
           <View style={styles.textContainer}>
@@ -42,9 +43,15 @@ const TracksList = ({ scrollY, id }: TracksListProps) => {
               textBreakStrategy="simple"
               lineBreakMode="tail"
             >
-              {item.name}
+              {item.name.trim()}
             </Text>
-            <Text>{speaker_id}</Text>
+            <Text
+              numberOfLines={1}
+              textBreakStrategy="simple"
+              lineBreakMode="tail"
+            >
+              {speaker_name}
+            </Text>
           </View>
         </View>
         <Text>{duration}</Text>
@@ -76,9 +83,9 @@ const styles = StyleSheet.create({
   },
   info: { flexDirection: "row", alignItems: "center", gap: 5 },
   track: {
-    width: 25,
+    width: 30,
     textAlign: "center",
-    fontSize: 20,
+    fontSize: 18,
   },
   title: {
     fontWeight: "bold",

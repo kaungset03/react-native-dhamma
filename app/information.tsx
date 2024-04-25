@@ -1,10 +1,11 @@
 import { StyleSheet, Text, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { Entypo } from "@expo/vector-icons";
-import { BG_COLOR } from "../../constants/constants";
+import { BG_COLOR } from "../constants/constants";
 
 const SettingPage = () => {
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container}>
       <Text style={styles.title}>About App</Text>
       <View style={styles.statsContainer}>
         <Text style={styles.stats}>App Version</Text>
@@ -18,7 +19,7 @@ const SettingPage = () => {
         <Text style={styles.stats}>Privacy Policy</Text>
         <Entypo name="chevron-small-right" size={23} />
       </View>
-    </View>
+    </SafeAreaView>
   );
 };
 export default SettingPage;

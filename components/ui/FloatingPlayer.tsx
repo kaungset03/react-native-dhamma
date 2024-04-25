@@ -1,0 +1,76 @@
+import Animated, { FadeInDown, FadeOutDown } from "react-native-reanimated";
+import { ActivityIndicator, Pressable, StyleSheet, Text } from "react-native";
+import { Entypo } from "@expo/vector-icons";
+import { PRIMARY_COLOR } from "../../constants/constants";
+
+type FloatingPlayerProps = {
+  name: string;
+  speaker: string;
+  toggle: () => void;
+  isPlaying: boolean;
+  togglePlayPause: () => void;
+  isLoaded: boolean | undefined;
+};
+
+const FloatingPlayer = ({
+  name,
+  speaker,
+  toggle,
+  isPlaying,
+  togglePlayPause,
+  isLoaded,
+}: FloatingPlayerProps) => {
+  return (
+    <Animated.View
+      style={styles.floating}
+      entering={FadeInDown}
+      exiting={FadeOutDown}
+    >
+      <Pressable style={styles.trackInfo} onPress={toggle}>
+        <Text style={styles.title} numberOfLines={1} textBreakStrategy="simple">
+          {name}
+        </Text>
+        <Text style={styles.speaker}>{speaker}</Text>
+      </Pressable>
+      {isLoaded ? (
+        <Pressable onPress={togglePlayPause}>
+          <Entypo
+            name={isPlaying ? "controller-paus" : "controller-play"}
+            size={30}
+            color={PRIMARY_COLOR}
+          />
+        </Pressable>
+      ) : (
+        <ActivityIndicator size={30} color={PRIMARY_COLOR} />
+      )}
+    </Animated.View>
+  );
+};
+export default FloatingPlayer;
+const styles = StyleSheet.create({
+  floating: {
+    position: "absolute",
+    backgroundColor: "white",
+    bottom: 55,
+    left: 5,
+    right: 5,
+    borderRadius: 8,
+    elevation: 3,
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    height: 65,
+    paddingHorizontal: 15,
+  },
+  trackInfo: {
+    flex: 1,
+    gap: 3,
+  },
+  title: {
+    fontSize: 16,
+    fontWeight: "bold",
+  },
+  speaker: {
+    fontWeight: "400",
+  },
+});
