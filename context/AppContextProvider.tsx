@@ -8,14 +8,21 @@ type AppContextProviderProps = {
 
 const AppContextProvider = ({ children }: AppContextProviderProps) => {
   const [initialTrack, setInitialTrack] = useState<Track>();
+  const [initialArr, setInitialArr] = useState<Track[]>([]);
 
   const handleSelectedTrack = (s: Track) => {
     setInitialTrack(s);
   };
 
+  const handleTrackArr = (arr: Track[]) => {
+    setInitialArr(arr);
+  };
+
   const contextValue: InitialState = {
     selectedTrack: initialTrack,
     setSelectedTrack: handleSelectedTrack,
+    trackArr: initialArr,
+    setTrackArr: handleTrackArr,
   };
 
   return (

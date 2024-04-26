@@ -1,14 +1,14 @@
-import { ActivityIndicator, Modal, View } from "react-native";
+import { Modal } from "react-native";
 import { useEffect, useRef, useState } from "react";
 import { Audio, AVPlaybackStatus, InterruptionModeAndroid } from "expo-av";
-import { PRIMARY_COLOR } from "../constants/constants";
 import FloatingPlayer from "../components/ui/FloatingPlayer";
 import FullscreenPlayer from "../components/ui/FullscreenPlayer";
 import useAppContext from "../context/AppContext";
+import FullscreenPlayerSkeleton from "./ui/FullScreenPlayerSkeleton";
 
 const Player = () => {
   const soundRef = useRef<Audio.Sound>();
-  const { selectedTrack: track } = useAppContext();
+  const { selectedTrack: track, setSelectedTrack, trackArr } = useAppContext();
   const [showFloatingPlayer, setShowFloatingPlayer] = useState(true);
   const [playbackStatus, setPlaybackStatus] = useState<AVPlaybackStatus>();
   const [isPlaying, setIsPlaying] = useState(true);
@@ -41,6 +41,26 @@ const Player = () => {
     }
   };
 
+  const playNextTrack = () => {
+    const currentIndex = trackArr.findIndex((t) => t.id === track?.id);
+    const nextTrackIndex = (currentIndex + 1) % trackArr.length;
+    setSelectedTrack(trackArr[nextTrackIndex]);
+  };
+
+  const playPrevTrack = () => {
+    const currentIndex = trackArr.findIndex((t) => t.id === track?.id);
+    const prevTrackIndex =
+      (currentIndex - 1 + trackArr.length) % trackArr.length;
+    setSelectedTrack(trackArr[prevTrackIndex]);
+  };
+
+  const handlePlaybackUpdate = (e: AVPlaybackStatus) => {
+    setPlaybackStatus(e);
+    if (e.isLoaded && e.didJustFinish && e.isLooping === false) {
+      playNextTrack();
+    }
+  };
+
   useEffect(() => {
     const createAndPlaySoundObj = async () => {
       if (track) {
@@ -61,9 +81,8 @@ const Player = () => {
               isMuted: false,
               audioPan: 1.0,
               volume: 1.0,
-              isLooping: true,
             },
-            setPlaybackStatus,
+            handlePlaybackUpdate,
             true
           );
           soundRef.current = sound;
@@ -76,6 +95,7 @@ const Player = () => {
     createAndPlaySoundObj();
     return () => {
       if (soundRef.current) soundRef.current.unloadAsync();
+      setIsPlaying(true)
     };
   }, [track?.id]);
 
@@ -111,11 +131,11 @@ const Player = () => {
                 isMuted={isMuted}
                 isPlaying={isPlaying}
                 playFormPos={playFromCertainPos}
+                playNext={playNextTrack}
+                playPrev={playPrevTrack}
               />
             ) : (
-              <View>
-                <ActivityIndicator color={PRIMARY_COLOR} size={25} />
-              </View>
+              <FullscreenPlayerSkeleton />
             )}
           </Modal>
         )}

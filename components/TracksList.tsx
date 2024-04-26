@@ -14,6 +14,8 @@ import { PRIMARY_COLOR } from "../constants/constants";
 import BlankFooter from "./ui/BlankFooter";
 import useGetTracksByAlbum from "../hooks/useGetTracksByAlbum";
 import useAppContext from "../context/AppContext";
+import LineText from "./ui/LineText";
+import { Track } from "../types/types";
 
 type TracksListProps = {
   scrollY: SharedValue<number>;
@@ -23,7 +25,7 @@ type TracksListProps = {
 const AnimatedFlashList = Animated.createAnimatedComponent(FlashList);
 
 const TracksList = ({ scrollY, id }: TracksListProps) => {
-  const { setSelectedTrack } = useAppContext();
+  const { setSelectedTrack, setTrackArr } = useAppContext();
   const { data, isLoading } = useGetTracksByAlbum(id);
 
   const scrollHandler = useAnimatedScrollHandler((e) => {
@@ -31,32 +33,28 @@ const TracksList = ({ scrollY, id }: TracksListProps) => {
     scrollY.value = e.contentOffset.y;
   });
 
+  const handleTrackToPlay = (item: Track) => {
+    if (data) {
+      setSelectedTrack(item);
+      setTrackArr(data);
+    }
+  };
+
   const renderItem: ListRenderItem<any> = ({ item, index }) => {
     const { name, duration, speaker_name } = item;
     return (
       <View style={styles.listItem}>
         <Pressable
           style={styles.innerListItem}
-          onPress={() => setSelectedTrack(item)}
+          onPress={() => handleTrackToPlay(item)}
         >
           <View style={styles.info}>
             <Text style={[styles.title, styles.track]}>{index + 1}</Text>
             <View style={styles.textContainer}>
-              <Text
-                style={styles.title}
-                numberOfLines={1}
-                textBreakStrategy="simple"
-                lineBreakMode="tail"
-              >
+              <LineText style={styles.title} numOfLine={1}>
                 {name.trim()}
-              </Text>
-              <Text
-                numberOfLines={1}
-                textBreakStrategy="simple"
-                lineBreakMode="tail"
-              >
-                {speaker_name.trim()}
-              </Text>
+              </LineText>
+              <LineText numOfLine={1}>{speaker_name.trim()}</LineText>
             </View>
           </View>
           <Text>{duration}</Text>

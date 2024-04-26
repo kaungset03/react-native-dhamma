@@ -1,7 +1,8 @@
 import Animated, { FadeInDown, FadeOutDown } from "react-native-reanimated";
-import { ActivityIndicator, Pressable, StyleSheet, Text } from "react-native";
+import { ActivityIndicator, Pressable, StyleSheet } from "react-native";
 import { Entypo } from "@expo/vector-icons";
 import { PRIMARY_COLOR } from "../../constants/constants";
+import LineText from "./LineText";
 
 type FloatingPlayerProps = {
   name: string;
@@ -27,10 +28,12 @@ const FloatingPlayer = ({
       exiting={FadeOutDown}
     >
       <Pressable style={styles.trackInfo} onPress={toggle}>
-        <Text style={styles.title} numberOfLines={1} textBreakStrategy="simple">
+        <LineText style={styles.title} numOfLine={1}>
           {name}
-        </Text>
-        <Text style={styles.speaker}>{speaker}</Text>
+        </LineText>
+        <LineText numOfLine={1} style={styles.speaker}>
+          {speaker}
+        </LineText>
       </Pressable>
       {isLoaded ? (
         <Pressable onPress={togglePlayPause}>

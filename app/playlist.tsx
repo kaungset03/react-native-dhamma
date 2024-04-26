@@ -3,6 +3,7 @@ import { BG_COLOR } from "../constants/constants";
 const playlist = () => {
   return (
     <View style={styles.container}>
+      <Text>Playlist</Text>
       <Text>coming soon xD</Text>
     </View>
   );
