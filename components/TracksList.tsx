@@ -2,9 +2,15 @@ import Animated, {
   SharedValue,
   useAnimatedScrollHandler,
 } from "react-native-reanimated";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import {
+  ActivityIndicator,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
+import { FlashList, ListRenderItem } from "@shopify/flash-list";
 import { PRIMARY_COLOR } from "../constants/constants";
-import { type Track } from "../types/types";
 import BlankFooter from "./ui/BlankFooter";
 import useGetTracksByAlbum from "../hooks/useGetTracksByAlbum";
 import useAppContext from "../context/AppContext";
@@ -14,76 +20,88 @@ type TracksListProps = {
   id: string;
 };
 
+const AnimatedFlashList = Animated.createAnimatedComponent(FlashList);
+
 const TracksList = ({ scrollY, id }: TracksListProps) => {
-  const { data } = useGetTracksByAlbum(id);
   const { setSelectedTrack } = useAppContext();
+  const { data, isLoading } = useGetTracksByAlbum(id);
 
   const scrollHandler = useAnimatedScrollHandler((e) => {
     "use worklet";
     scrollY.value = e.contentOffset.y;
   });
 
-  const selectTrackPlay = (id: string, name: string, url: string) => {
-    setSelectedTrack({ id, name, url });
-  };
-
-  const renderItem = ({ item, index }: { item: Track; index: number }) => {
-    const { id, name, url, duration, speaker_name } = item;
+  const renderItem: ListRenderItem<any> = ({ item, index }) => {
+    const { name, duration, speaker_name } = item;
     return (
-      <Pressable
-        style={styles.listItem}
-        onPress={() => selectTrackPlay(id, name, url)}
-      >
-        <View style={styles.info}>
-          <Text style={[styles.title, styles.track]}>{index + 1}</Text>
-          <View style={styles.textContainer}>
-            <Text
-              style={styles.title}
-              numberOfLines={1}
-              textBreakStrategy="simple"
-              lineBreakMode="tail"
-            >
-              {item.name.trim()}
-            </Text>
-            <Text
-              numberOfLines={1}
-              textBreakStrategy="simple"
-              lineBreakMode="tail"
-            >
-              {speaker_name}
-            </Text>
+      <View style={styles.listItem}>
+        <Pressable
+          style={styles.innerListItem}
+          onPress={() => setSelectedTrack(item)}
+        >
+          <View style={styles.info}>
+            <Text style={[styles.title, styles.track]}>{index + 1}</Text>
+            <View style={styles.textContainer}>
+              <Text
+                style={styles.title}
+                numberOfLines={1}
+                textBreakStrategy="simple"
+                lineBreakMode="tail"
+              >
+                {name.trim()}
+              </Text>
+              <Text
+                numberOfLines={1}
+                textBreakStrategy="simple"
+                lineBreakMode="tail"
+              >
+                {speaker_name.trim()}
+              </Text>
+            </View>
           </View>
-        </View>
-        <Text>{duration}</Text>
-      </Pressable>
+          <Text>{duration}</Text>
+        </Pressable>
+      </View>
     );
   };
-  return (
-    <Animated.FlatList
-      onScroll={scrollHandler}
-      style={styles.list}
-      data={data}
-      renderItem={renderItem}
-      ListFooterComponent={() => <BlankFooter number={5} />}
-      showsVerticalScrollIndicator={false}
-    />
-  );
+
+  if (isLoading) {
+    return (
+      <View>
+        <ActivityIndicator color={PRIMARY_COLOR} size={30} />
+      </View>
+    );
+  }
+  if (data) {
+    return (
+      <AnimatedFlashList
+        onScroll={scrollHandler}
+        data={data}
+        renderItem={renderItem}
+        estimatedItemSize={55}
+        ListFooterComponent={() => <BlankFooter number={5} />}
+        showsVerticalScrollIndicator={false}
+      />
+    );
+  }
 };
 export default TracksList;
 const styles = StyleSheet.create({
-  list: {
-    paddingTop: 200,
-  },
   listItem: {
     width: "100%",
+    height: 55,
+  },
+  innerListItem: {
+    width: "100%",
+    height: "100%",
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    padding: 12,
+    paddingHorizontal: 6,
   },
   info: { flexDirection: "row", alignItems: "center", gap: 5 },
   track: {
-    width: 30,
+    width: 25,
     textAlign: "center",
     fontSize: 18,
   },

@@ -1,6 +1,6 @@
 import Slider from "@react-native-community/slider";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import { Entypo, Ionicons } from "@expo/vector-icons";
+import { Entypo, Foundation } from "@expo/vector-icons";
 import { BG_COLOR, PRIMARY_COLOR } from "../../constants/constants";
 import { formatTime } from "../../helpers";
 
@@ -60,14 +60,10 @@ const FullscreenPlayer = ({
               <Text>{formatTime(totalDur)}</Text>
             </View>
             <Pressable onPress={toggleMuted}>
-              <Ionicons
-                name={isMuted ? "volume-off" : "volume-high"}
-                size={20}
-              />
+              <Foundation name={isMuted ? "volume-strike" : "volume"} size={24} color={PRIMARY_COLOR} />
             </Pressable>
           </View>
           <Slider
-            style={{ width: "100%" }}
             minimumValue={0}
             maximumValue={totalDur}
             value={currentPos}
@@ -78,21 +74,24 @@ const FullscreenPlayer = ({
           />
           <View style={[styles.rowFlex, styles.btnContainer]}>
             <Pressable style={styles.btn}>
-              <Ionicons name="play-skip-back" size={30} color={PRIMARY_COLOR} />
-            </Pressable>
-            <Pressable style={styles.btn} onPress={togglePlayPause}>
-              <Ionicons
-                name={isPlaying ? "pause" : "play"}
+              <Entypo
+                name="controller-jump-to-start"
                 size={30}
                 color={PRIMARY_COLOR}
+              />
+            </Pressable>
+            <Pressable
+              style={[styles.btn, styles.playPause]}
+              onPress={togglePlayPause}
+            >
+              <Entypo
+                name={isPlaying ? "controller-paus" : "controller-play"}
+                size={30}
+                color={BG_COLOR}
               />
             </Pressable>
             <Pressable style={styles.btn}>
-              <Ionicons
-                name="play-skip-forward"
-                size={30}
-                color={PRIMARY_COLOR}
-              />
+              <Entypo name="controller-next" size={30} color={PRIMARY_COLOR} />
             </Pressable>
           </View>
         </View>
@@ -144,7 +143,12 @@ const styles = StyleSheet.create({
   btn: {
     borderWidth: 1,
     borderColor: PRIMARY_COLOR,
-    padding: 12,
+    padding: 8,
     borderRadius: 50,
+  },
+  playPause: {
+    borderColor: "transparent",
+    backgroundColor: PRIMARY_COLOR,
+    padding: 15,
   },
 });

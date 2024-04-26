@@ -32,7 +32,7 @@ const styles = StyleSheet.create({
     height: 50,
   },
   title: {
-    fontSize: 26,
+    fontSize: 20,
     fontWeight: "bold",
   },
 });

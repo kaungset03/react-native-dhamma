@@ -10,6 +10,7 @@ import {
 import { FIRESTORE_DB } from "./firebaseConfig";
 import { Album, Track } from "../../types/types";
 
+//* home page all albums
 export const getAllAlbums = async () => {
   const queryRef = query(
     collection(FIRESTORE_DB, "albums"),
@@ -27,6 +28,7 @@ export const getAllAlbums = async () => {
   }
 };
 
+//*album name and speaker name
 export const getAlbumInfoById = async (albumId: string) => {
   const queryRef = doc(FIRESTORE_DB, "albums", albumId);
   try {
@@ -38,6 +40,7 @@ export const getAlbumInfoById = async (albumId: string) => {
   }
 };
 
+//* tracks within album
 export const getTracksByAlbum = async (albumId: string) => {
   const queryRef = query(
     collection(FIRESTORE_DB, "tracks"),

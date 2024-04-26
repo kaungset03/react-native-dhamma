@@ -1,14 +1,15 @@
 import { ActivityIndicator, Modal, View } from "react-native";
 import { useEffect, useRef, useState } from "react";
 import { Audio, AVPlaybackStatus, InterruptionModeAndroid } from "expo-av";
+import { PRIMARY_COLOR } from "../constants/constants";
 import FloatingPlayer from "../components/ui/FloatingPlayer";
 import FullscreenPlayer from "../components/ui/FullscreenPlayer";
-import useAppContext, { type SelectedTrack } from "../context/AppContext";
+import useAppContext from "../context/AppContext";
 
 const Player = () => {
+  const soundRef = useRef<Audio.Sound>();
   const { selectedTrack: track } = useAppContext();
   const [showFloatingPlayer, setShowFloatingPlayer] = useState(true);
-  const soundRef = useRef<Audio.Sound>();
   const [playbackStatus, setPlaybackStatus] = useState<AVPlaybackStatus>();
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(false);
@@ -66,7 +67,7 @@ const Player = () => {
             true
           );
           soundRef.current = sound;
-          if(isPlaying) await soundRef.current.playAsync();
+          if (isPlaying) await soundRef.current.playAsync();
         } catch (error) {
           console.log("Error in sound obj", error);
         }
@@ -77,14 +78,16 @@ const Player = () => {
       if (soundRef.current) soundRef.current.unloadAsync();
     };
   }, [track?.id]);
+
   const isLoaded = playbackStatus && playbackStatus.isLoaded;
+
   if (track) {
     return (
       <>
         {showFloatingPlayer ? (
           <FloatingPlayer
             name={track.name}
-            speaker={track.id}
+            speaker={track.speaker_name}
             toggle={toggleShowFloatingPlayer}
             isPlaying={isPlaying}
             togglePlayPause={togglePlayPauseSound}
@@ -99,7 +102,7 @@ const Player = () => {
             {playbackStatus && playbackStatus.isLoaded ? (
               <FullscreenPlayer
                 name={track.name}
-                speaker={track.id}
+                speaker={track.speaker_name}
                 toggle={toggleShowFloatingPlayer}
                 currentPos={playbackStatus.positionMillis}
                 totalDur={playbackStatus.durationMillis}
@@ -111,7 +114,7 @@ const Player = () => {
               />
             ) : (
               <View>
-                <ActivityIndicator />
+                <ActivityIndicator color={PRIMARY_COLOR} size={25} />
               </View>
             )}
           </Modal>

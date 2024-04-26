@@ -1,12 +1,9 @@
 import { createContext, useContext } from "react";
-
-export type SelectedTrack =
-  | { id: string; name: string; url: string }
-  | undefined;
+import { Track } from "../types/types";
 
 export type InitialState = {
-  selectedTrack: SelectedTrack;
-  setSelectedTrack: (s: SelectedTrack) => void;
+  selectedTrack: Track | undefined;
+  setSelectedTrack: (s: Track) => void;
 };
 
 const initialState: InitialState = {

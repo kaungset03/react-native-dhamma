@@ -1,14 +1,15 @@
 import { useState } from "react";
-import { AppContext, InitialState, SelectedTrack } from "./AppContext";
+import { AppContext, InitialState } from "./AppContext";
+import type { Track } from "../types/types";
 
 type AppContextProviderProps = {
   children: React.ReactNode;
 };
 
 const AppContextProvider = ({ children }: AppContextProviderProps) => {
-  const [initialTrack, setInitialTrack] = useState<SelectedTrack>();
+  const [initialTrack, setInitialTrack] = useState<Track>();
 
-  const handleSelectedTrack = (s: SelectedTrack) => {
+  const handleSelectedTrack = (s: Track) => {
     setInitialTrack(s);
   };
 

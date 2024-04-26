@@ -4,37 +4,35 @@ import Animated, {
   useAnimatedStyle,
   useSharedValue,
 } from "react-native-reanimated";
-import { useLocalSearchParams } from "expo-router";
-import { StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useLocalSearchParams } from "expo-router";
+import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 import { BG_COLOR, PRIMARY_COLOR } from "../../../constants/constants";
 import BackCircleBtn from "../../../components/ui/BackCIrcleBtn";
 import TracksList from "../../../components/TracksList";
 import useGetAlbumInfo from "../../../hooks/useGetAlbumInfo";
 
+const HEADER_HEIGHT = 250;
+
 const Album = () => {
   const { id } = useLocalSearchParams();
-  const { data } = useGetAlbumInfo(id as string);
+  const { data, isLoading } = useGetAlbumInfo(id as string);
   const scrollY = useSharedValue(0);
 
   const animatedStyles = useAnimatedStyle(() => ({
-    opacity: interpolate(scrollY.value, [0, 180], [1, 0], Extrapolation.CLAMP),
-    transform: [
-      {
-        translateY: interpolate(
-          scrollY.value,
-          [0, 200],
-          [0, -200],
-          Extrapolation.CLAMP
-        ),
-      },
-    ],
+    opacity: interpolate(scrollY.value, [0, 200], [1, 0], Extrapolation.CLAMP),
+    height: interpolate(
+      scrollY.value,
+      [0, HEADER_HEIGHT],
+      [HEADER_HEIGHT, 0],
+      Extrapolation.CLAMP
+    ),
   }));
 
   const animatedOpacity = useAnimatedStyle(() => ({
     opacity: interpolate(
       scrollY.value,
-      [150, 200],
+      [0, HEADER_HEIGHT],
       [0, 1],
       Extrapolation.CLAMP
     ),
@@ -54,8 +52,14 @@ const Album = () => {
         <View />
       </View>
       <Animated.View style={[styles.infoContainer, animatedStyles]}>
-        <View style={styles.img} />
-        <Text style={styles.speaker}>{data?.name}</Text>
+        {isLoading ? (
+          <ActivityIndicator color={PRIMARY_COLOR} size={30} />
+        ) : (
+          <>
+            <View style={styles.img} />
+            <Text style={styles.speaker}>{data?.name}</Text>
+          </>
+        )}
       </Animated.View>
       <TracksList id={id as string} scrollY={scrollY} />
     </SafeAreaView>
@@ -78,10 +82,7 @@ const styles = StyleSheet.create({
   headerText: { width: "70%", fontWeight: "bold", fontSize: 16 },
   infoContainer: {
     alignItems: "center",
-    position: "absolute",
-    left: 0,
-    right: 0,
-    top: 90,
+    justifyContent: "center",
     gap: 8,
   },
   img: {
@@ -92,7 +93,7 @@ const styles = StyleSheet.create({
   },
   speaker: {
     fontSize: 16,
-    paddingHorizontal: 5,
+    paddingHorizontal: 10,
     textAlign: "center",
     color: PRIMARY_COLOR,
   },
