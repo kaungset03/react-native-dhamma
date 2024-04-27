@@ -1,8 +1,9 @@
-import Animated, { FadeInDown, FadeOutDown } from "react-native-reanimated";
-import { ActivityIndicator, Pressable, StyleSheet } from "react-native";
 import { Entypo } from "@expo/vector-icons";
-import { PRIMARY_COLOR } from "../../constants/constants";
+import { ActivityIndicator, Pressable, StyleSheet } from "react-native";
+import Animated, { FadeInDown, FadeOutDown } from "react-native-reanimated";
+
 import LineText from "./LineText";
+import { PRIMARY_COLOR } from "../../constants/constants";
 
 type FloatingPlayerProps = {
   name: string;

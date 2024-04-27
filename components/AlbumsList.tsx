@@ -1,16 +1,12 @@
-import { Link } from "expo-router";
 import { FlashList } from "@shopify/flash-list";
-import {
-  ActivityIndicator,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
-import { BG_COLOR, PRIMARY_COLOR } from "../constants/constants";
-import { Album } from "../types/types";
+import { Link } from "expo-router";
+import { ActivityIndicator, Pressable, StyleSheet, View } from "react-native";
+
 import BlankFooter from "./ui/BlankFooter";
+import LineText from "./ui/LineText";
+import { PRIMARY_COLOR } from "../constants/constants";
 import useGetAllAlbums from "../hooks/useGetAllAlbums";
+import type { Album } from "../types/types";
 
 const AlbumsList = () => {
   const { data, isLoading } = useGetAllAlbums();
@@ -19,7 +15,10 @@ const AlbumsList = () => {
       <View style={styles.listItem}>
         <Link href={`/albums/${item.id}`} asChild>
           <Pressable style={styles.innerItem}>
-            <Text style={styles.listText}>{item.name}</Text>
+            <View style={styles.img} />
+            <LineText numOfLine={1} style={styles.listText}>
+              {item.name}
+            </LineText>
           </Pressable>
         </Link>
       </View>
@@ -52,19 +51,23 @@ const styles = StyleSheet.create({
   listItem: {
     width: "100%",
     aspectRatio: 1 / 1,
-    padding: 3,
+    padding: 10,
   },
   innerItem: {
     width: "100%",
     height: "100%",
+    justifyContent: "center",
+    alignItems: "center",
+    gap: 2,
+  },
+  img: {
+    width: "85%",
+    height: "85%",
+    borderRadius: 200,
     backgroundColor: PRIMARY_COLOR,
-    padding: 10,
-    justifyContent: "flex-end",
-    alignItems: "flex-start",
-    borderRadius: 5,
   },
   listText: {
-    color: BG_COLOR,
+    color: PRIMARY_COLOR,
     fontSize: 16,
     fontWeight: "500",
   },

@@ -1,4 +1,5 @@
 import { StyleSheet, Text, View } from "react-native";
+
 import { BG_COLOR } from "../constants/constants";
 const playlist = () => {
   return (

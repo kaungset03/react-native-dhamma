@@ -23,6 +23,7 @@ export type Track = {
   url: string;
   duration: string;
   album_id: string;
+  album_name: string;
   speaker_id: string;
   speaker_name: string;
   created_at: string;

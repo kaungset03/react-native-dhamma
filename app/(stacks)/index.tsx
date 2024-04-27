@@ -1,16 +1,17 @@
-import { Link } from "expo-router";
 import { AntDesign } from "@expo/vector-icons";
+import { Link } from "expo-router";
 import { StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { BG_COLOR, PRIMARY_COLOR } from "../../constants/constants";
+
 import AlbumsList from "../../components/AlbumsList";
+import { BG_COLOR, PRIMARY_COLOR } from "../../constants/constants";
 
 const index = () => {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <Text style={styles.title}>Home</Text>
-        <Link href={"/search"}>
+        <Link href="/search">
           <AntDesign name="search1" size={25} color={PRIMARY_COLOR} />
         </Link>
       </View>

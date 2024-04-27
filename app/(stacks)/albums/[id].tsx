@@ -1,3 +1,5 @@
+import { useLocalSearchParams } from "expo-router";
+import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 import Animated, {
   Extrapolation,
   interpolate,
@@ -5,11 +7,10 @@ import Animated, {
   useSharedValue,
 } from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useLocalSearchParams } from "expo-router";
-import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
-import { BG_COLOR, PRIMARY_COLOR } from "../../../constants/constants";
-import BackCircleBtn from "../../../components/ui/BackCIrcleBtn";
+
 import TracksList from "../../../components/TracksList";
+import BackCircleBtn from "../../../components/ui/BackCIrcleBtn";
+import { BG_COLOR, PRIMARY_COLOR } from "../../../constants/constants";
 import useGetAlbumInfo from "../../../hooks/useGetAlbumInfo";
 
 const HEADER_HEIGHT = 250;
@@ -25,7 +26,7 @@ const Album = () => {
       scrollY.value,
       [0, HEADER_HEIGHT],
       [HEADER_HEIGHT, 0],
-      Extrapolation.CLAMP
+      Extrapolation.CLAMP,
     ),
   }));
 
@@ -34,7 +35,7 @@ const Album = () => {
       scrollY.value,
       [0, HEADER_HEIGHT],
       [0, 1],
-      Extrapolation.CLAMP
+      Extrapolation.CLAMP,
     ),
   }));
 

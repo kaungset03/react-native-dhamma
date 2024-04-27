@@ -1,6 +1,7 @@
 import { StyleSheet, Text } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { BG_COLOR, PRIMARY_COLOR } from "../../constants/constants";
+
+import { BG_COLOR } from "../../constants/constants";
 
 const Search = () => {
   return (

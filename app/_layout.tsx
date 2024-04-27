@@ -1,11 +1,12 @@
-import ExpoStatusBar from "expo-status-bar/build/ExpoStatusBar";
-import { Tabs, useFocusEffect } from "expo-router";
 import { MaterialIcons } from "@expo/vector-icons";
-import { SafeAreaProvider } from "react-native-safe-area-context";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Tabs } from "expo-router";
+import ExpoStatusBar from "expo-status-bar/build/ExpoStatusBar";
+import { SafeAreaProvider } from "react-native-safe-area-context";
+
+import Player from "../components/Player";
 import { BG_COLOR } from "../constants/constants";
 import AppContextProvider from "../context/AppContextProvider";
-import Player from "../components/Player";
 
 const queryClient = new QueryClient();
 
@@ -27,7 +28,7 @@ const TabLayout = () => {
               options={{
                 title: "Explore",
                 tabBarIcon: ({ color }) => (
-                  <MaterialIcons name={"search"} size={30} color={color} />
+                  <MaterialIcons name="search" size={30} color={color} />
                 ),
               }}
             />
@@ -36,11 +37,7 @@ const TabLayout = () => {
               options={{
                 title: "Playlist",
                 tabBarIcon: ({ color }) => (
-                  <MaterialIcons
-                    name={"playlist-play"}
-                    size={30}
-                    color={color}
-                  />
+                  <MaterialIcons name="playlist-play" size={30} color={color} />
                 ),
               }}
             />
@@ -49,7 +46,7 @@ const TabLayout = () => {
               options={{
                 title: "Info",
                 tabBarIcon: ({ color }) => (
-                  <MaterialIcons name={"info"} size={30} color={color} />
+                  <MaterialIcons name="info" size={30} color={color} />
                 ),
               }}
             />

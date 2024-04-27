@@ -1,7 +1,4 @@
-import Animated, {
-  SharedValue,
-  useAnimatedScrollHandler,
-} from "react-native-reanimated";
+import { FlashList, ListRenderItem } from "@shopify/flash-list";
 import {
   ActivityIndicator,
   Pressable,
@@ -9,13 +6,17 @@ import {
   Text,
   View,
 } from "react-native";
-import { FlashList, ListRenderItem } from "@shopify/flash-list";
-import { PRIMARY_COLOR } from "../constants/constants";
+import Animated, {
+  SharedValue,
+  useAnimatedScrollHandler,
+} from "react-native-reanimated";
+
 import BlankFooter from "./ui/BlankFooter";
-import useGetTracksByAlbum from "../hooks/useGetTracksByAlbum";
-import useAppContext from "../context/AppContext";
 import LineText from "./ui/LineText";
-import { Track } from "../types/types";
+import { PRIMARY_COLOR } from "../constants/constants";
+import useAppContext from "../context/AppContext";
+import useGetTracksByAlbum from "../hooks/useGetTracksByAlbum";
+import type { Track } from "../types/types";
 
 type TracksListProps = {
   scrollY: SharedValue<number>;

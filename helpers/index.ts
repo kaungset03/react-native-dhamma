@@ -8,11 +8,10 @@ export const formatTime = (millis: number | undefined) => {
     const formattedHours = hours.toString().padStart(2, "0");
     const formattedMinutes = minutes.toString().padStart(2, "0");
     const formattedSeconds = seconds.toString().padStart(2, "0");
-    if(hours > 0){
+    if (hours > 0) {
       return `${formattedHours}:${formattedMinutes}:${formattedSeconds}`;
     }
     return `${formattedMinutes}:${formattedSeconds}`;
-    
   }
   return "00:00";
 };

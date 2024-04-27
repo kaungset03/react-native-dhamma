@@ -7,6 +7,7 @@ import {
   query,
   where,
 } from "firebase/firestore";
+
 import { FIRESTORE_DB } from "./firebaseConfig";
 import { Album, Track } from "../../types/types";
 
@@ -14,7 +15,7 @@ import { Album, Track } from "../../types/types";
 export const getAllAlbums = async () => {
   const queryRef = query(
     collection(FIRESTORE_DB, "albums"),
-    orderBy("created_at", "desc")
+    orderBy("created_at", "desc"),
   );
   try {
     const querySnapshot = await getDocs(queryRef);
@@ -24,6 +25,7 @@ export const getAllAlbums = async () => {
     }));
     return data as Album[];
   } catch (error) {
+    console.log(error);
     throw new Error("error");
   }
 };
@@ -36,6 +38,7 @@ export const getAlbumInfoById = async (albumId: string) => {
     if (docSnap.exists()) return { id: docSnap.id, ...docSnap.data() } as Album;
     throw new Error("Data doesn't exist.");
   } catch (error) {
+    console.log(error);
     throw new Error("An expected error.");
   }
 };
@@ -45,7 +48,7 @@ export const getTracksByAlbum = async (albumId: string) => {
   const queryRef = query(
     collection(FIRESTORE_DB, "tracks"),
     where("album_id", "==", albumId),
-    orderBy("created_at", "desc")
+    orderBy("created_at", "desc"),
   );
   try {
     const querySnapshot = await getDocs(queryRef);
@@ -55,6 +58,7 @@ export const getTracksByAlbum = async (albumId: string) => {
     }));
     return data as Track[];
   } catch (error) {
+    console.log(error);
     throw new Error("error");
   }
 };

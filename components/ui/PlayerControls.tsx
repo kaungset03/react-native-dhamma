@@ -1,20 +1,33 @@
-import { Pressable, StyleSheet, View } from "react-native";
 import { Entypo } from "@expo/vector-icons";
+import { Pressable, StyleSheet, View } from "react-native";
+
 import { BG_COLOR, PRIMARY_COLOR } from "../../constants/constants";
+import useAppContext from "../../context/AppContext";
 
 type PlayerControlsProps = {
   togglePlayPause: () => void;
   isPlaying: boolean;
-  playNext: () => void;
-  playPrev: () => void;
 };
 
 const PlayerControls = ({
   togglePlayPause,
   isPlaying,
-  playNext,
-  playPrev
 }: PlayerControlsProps) => {
+  const { selectedTrack, trackArr, setSelectedTrack } = useAppContext();
+
+  const playNext = () => {
+    const currentIndex = trackArr.findIndex((t) => t.id === selectedTrack?.id);
+    const nextTrackIndex = (currentIndex + 1) % trackArr.length;
+    setSelectedTrack(trackArr[nextTrackIndex]);
+  };
+
+  const playPrev = () => {
+    const currentIndex = trackArr.findIndex((t) => t.id === selectedTrack?.id);
+    const nextTrackIndex =
+      (currentIndex - 1 + trackArr.length) % trackArr.length;
+    setSelectedTrack(trackArr[nextTrackIndex]);
+  };
+
   return (
     <View style={[styles.rowFlex, styles.btnContainer]}>
       <Pressable style={styles.btn}>

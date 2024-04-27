@@ -1,6 +1,7 @@
+import { Entypo } from "@expo/vector-icons";
 import { StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { Entypo } from "@expo/vector-icons";
+
 import { BG_COLOR } from "../constants/constants";
 
 const SettingPage = () => {
@@ -30,8 +31,8 @@ const styles = StyleSheet.create({
     gap: 5,
   },
   title: {
-    fontSize: 16,
-    fontWeight: "600",
+    fontSize: 20,
+    fontWeight: "bold",
     padding: 10,
   },
   statsContainer: {

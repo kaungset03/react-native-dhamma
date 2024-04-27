@@ -1,10 +1,11 @@
-import { Modal } from "react-native";
-import { useEffect, useRef, useState } from "react";
 import { Audio, AVPlaybackStatus, InterruptionModeAndroid } from "expo-av";
+import { useEffect, useRef, useState } from "react";
+import { Modal } from "react-native";
+
+import FullscreenPlayerSkeleton from "./ui/FullScreenPlayerSkeleton";
 import FloatingPlayer from "../components/ui/FloatingPlayer";
 import FullscreenPlayer from "../components/ui/FullscreenPlayer";
 import useAppContext from "../context/AppContext";
-import FullscreenPlayerSkeleton from "./ui/FullScreenPlayerSkeleton";
 
 const Player = () => {
   const soundRef = useRef<Audio.Sound>();
@@ -20,9 +21,11 @@ const Player = () => {
 
   const togglePlayPauseSound = async () => {
     if (soundRef.current) {
-      isPlaying
-        ? await soundRef.current.pauseAsync()
-        : await soundRef.current.playAsync();
+      if (isPlaying) {
+        await soundRef.current.pauseAsync();
+      } else {
+        await soundRef.current.playAsync();
+      }
       setIsPlaying((prev) => !prev);
     }
   };
@@ -38,26 +41,6 @@ const Player = () => {
   const playFromCertainPos = async (x: number) => {
     if (soundRef.current) {
       await soundRef.current.setPositionAsync(x);
-    }
-  };
-
-  const playNextTrack = () => {
-    const currentIndex = trackArr.findIndex((t) => t.id === track?.id);
-    const nextTrackIndex = (currentIndex + 1) % trackArr.length;
-    setSelectedTrack(trackArr[nextTrackIndex]);
-  };
-
-  const playPrevTrack = () => {
-    const currentIndex = trackArr.findIndex((t) => t.id === track?.id);
-    const prevTrackIndex =
-      (currentIndex - 1 + trackArr.length) % trackArr.length;
-    setSelectedTrack(trackArr[prevTrackIndex]);
-  };
-
-  const handlePlaybackUpdate = (e: AVPlaybackStatus) => {
-    setPlaybackStatus(e);
-    if (e.isLoaded && e.didJustFinish && e.isLooping === false) {
-      playNextTrack();
     }
   };
 
@@ -82,11 +65,20 @@ const Player = () => {
               audioPan: 1.0,
               volume: 1.0,
             },
-            handlePlaybackUpdate,
-            true
+            (e) => {
+              setPlaybackStatus(e);
+              if (e.isLoaded && e.didJustFinish && e.isLooping === false) {
+                const currentIndex = trackArr.findIndex(
+                  (t) => t.id === track?.id,
+                );
+                const nextTrackIndex = (currentIndex + 1) % trackArr.length;
+                setSelectedTrack(trackArr[nextTrackIndex]);
+              }
+            },
+            true,
           );
           soundRef.current = sound;
-          if (isPlaying) await soundRef.current.playAsync();
+          await soundRef.current.playAsync();
         } catch (error) {
           console.log("Error in sound obj", error);
         }
@@ -95,9 +87,8 @@ const Player = () => {
     createAndPlaySoundObj();
     return () => {
       if (soundRef.current) soundRef.current.unloadAsync();
-      setIsPlaying(true)
     };
-  }, [track?.id]);
+  }, [track, trackArr, setSelectedTrack]);
 
   const isLoaded = playbackStatus && playbackStatus.isLoaded;
 
@@ -131,8 +122,6 @@ const Player = () => {
                 isMuted={isMuted}
                 isPlaying={isPlaying}
                 playFormPos={playFromCertainPos}
-                playNext={playNextTrack}
-                playPrev={playPrevTrack}
               />
             ) : (
               <FullscreenPlayerSkeleton />

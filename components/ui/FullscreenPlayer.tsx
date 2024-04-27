@@ -1,10 +1,11 @@
+import { Entypo, Foundation } from "@expo/vector-icons";
 import Slider from "@react-native-community/slider";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import { Entypo, Foundation } from "@expo/vector-icons";
-import { BG_COLOR, PRIMARY_COLOR } from "../../constants/constants";
-import { formatTime } from "../../helpers";
+
 import LineText from "./LineText";
 import PlayerControls from "./PlayerControls";
+import { BG_COLOR, PRIMARY_COLOR } from "../../constants/constants";
+import { formatTime } from "../../helpers";
 
 type FullscreenPlayerProps = {
   name: string;
@@ -17,8 +18,6 @@ type FullscreenPlayerProps = {
   isMuted: boolean;
   toggleMuted: () => void;
   playFormPos: (x: number) => void;
-  playNext: () => void;
-  playPrev: () => void;
 };
 
 const FullscreenPlayer = ({
@@ -32,8 +31,6 @@ const FullscreenPlayer = ({
   playFormPos,
   isPlaying,
   isMuted,
-  playNext,
-  playPrev,
 }: FullscreenPlayerProps) => {
   return (
     <View style={styles.container}>
@@ -74,12 +71,10 @@ const FullscreenPlayer = ({
             value={currentPos}
             onSlidingComplete={playFormPos}
             minimumTrackTintColor={PRIMARY_COLOR}
-            maximumTrackTintColor={"gray"}
+            maximumTrackTintColor="gray"
             thumbTintColor={PRIMARY_COLOR}
           />
           <PlayerControls
-            playNext={playNext}
-            playPrev={playPrev}
             togglePlayPause={togglePlayPause}
             isPlaying={isPlaying}
           />
