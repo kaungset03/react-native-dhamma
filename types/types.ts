@@ -1,3 +1,5 @@
+import { type Timestamp } from "firebase/firestore";
+
 //*speakers
 export type Speaker = {
   id: string;
@@ -8,12 +10,11 @@ export type Speaker = {
 export type Album = {
   id: string;
   name: string;
-  speaker_name: string;
-  speaker_id: string;
-  created_at: {
-    nanoseconds: string;
-    seconds: string;
+  speaker: {
+    id: string;
+    name: string;
   };
+  created_at: Timestamp;
 };
 
 //*tracks
@@ -22,9 +23,13 @@ export type Track = {
   name: string;
   url: string;
   duration: string;
-  album_id: string;
-  album_name: string;
-  speaker_id: string;
-  speaker_name: string;
-  created_at: string;
+  speaker: {
+    id: string;
+    name: string;
+  };
+  album: {
+    id: string;
+    name: string;
+  };
+  created_at: Timestamp;
 };

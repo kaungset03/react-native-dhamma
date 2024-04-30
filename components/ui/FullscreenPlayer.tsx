@@ -1,4 +1,4 @@
-import { Entypo, Foundation } from "@expo/vector-icons";
+import { Entypo } from "@expo/vector-icons";
 import Slider from "@react-native-community/slider";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
@@ -15,8 +15,6 @@ type FullscreenPlayerProps = {
   totalDur: number | undefined;
   togglePlayPause: () => void;
   isPlaying: boolean;
-  isMuted: boolean;
-  toggleMuted: () => void;
   playFormPos: (x: number) => void;
 };
 
@@ -27,10 +25,8 @@ const FullscreenPlayer = ({
   currentPos,
   totalDur,
   togglePlayPause,
-  toggleMuted,
   playFormPos,
   isPlaying,
-  isMuted,
 }: FullscreenPlayerProps) => {
   return (
     <View style={styles.container}>
@@ -48,22 +44,13 @@ const FullscreenPlayer = ({
           <View style={styles.img} />
           <View style={styles.speakerContainer}>
             <Text style={styles.title}>{name}</Text>
-            <Text>{speaker}</Text>
+            <Text style={[styles.title, styles.speaker]}>{speaker}</Text>
           </View>
         </View>
         <View>
           <View style={styles.rowFlex}>
-            <View style={styles.rowFlex}>
-              <Text>{formatTime(currentPos)} / </Text>
-              <Text>{formatTime(totalDur)}</Text>
-            </View>
-            <Pressable onPress={toggleMuted}>
-              <Foundation
-                name={isMuted ? "volume-strike" : "volume"}
-                size={24}
-                color={PRIMARY_COLOR}
-              />
-            </Pressable>
+            <Text>{formatTime(currentPos)}</Text>
+            <Text>{formatTime(totalDur)}</Text>
           </View>
           <Slider
             minimumValue={0}
@@ -111,10 +98,17 @@ const styles = StyleSheet.create({
   speakerContainer: {
     alignItems: "center",
     gap: 8,
+    width: "95%",
+  },
+  speaker: {
+    fontSize: 14,
+    fontWeight: "400",
   },
   title: {
     fontSize: 16,
     fontWeight: "bold",
+    width: "75%",
+    textAlign: "center",
   },
   player: {
     flex: 1,

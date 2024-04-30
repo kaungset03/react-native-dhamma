@@ -47,7 +47,7 @@ export const getAlbumInfoById = async (albumId: string) => {
 export const getTracksByAlbum = async (albumId: string) => {
   const queryRef = query(
     collection(FIRESTORE_DB, "tracks"),
-    where("album_id", "==", albumId),
+    where("album.id", "==", albumId),
     orderBy("created_at", "desc"),
   );
   try {

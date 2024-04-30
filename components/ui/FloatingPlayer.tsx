@@ -30,10 +30,10 @@ const FloatingPlayer = ({
     >
       <Pressable style={styles.trackInfo} onPress={toggle}>
         <LineText style={styles.title} numOfLine={1}>
-          {name}
+          {name.trim()}
         </LineText>
         <LineText numOfLine={1} style={styles.speaker}>
-          {speaker}
+          {speaker.trim()}
         </LineText>
       </Pressable>
       {isLoaded ? (

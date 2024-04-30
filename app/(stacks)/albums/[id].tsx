@@ -1,5 +1,6 @@
+import { AntDesign } from "@expo/vector-icons";
 import { useLocalSearchParams } from "expo-router";
-import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
 import Animated, {
   Extrapolation,
   interpolate,
@@ -8,63 +9,46 @@ import Animated, {
 } from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import FullscreenLoading from "../../../components/FullscreenLoading";
 import TracksList from "../../../components/TracksList";
 import BackCircleBtn from "../../../components/ui/BackCIrcleBtn";
-import { BG_COLOR, PRIMARY_COLOR } from "../../../constants/constants";
-import useGetAlbumInfo from "../../../hooks/useGetAlbumInfo";
-
-const HEADER_HEIGHT = 250;
+import { BG_COLOR } from "../../../constants/constants";
+import useGetSingleAlbum from "../../../hooks/useGetSingleAlbum";
 
 const Album = () => {
   const { id } = useLocalSearchParams();
-  const { data, isLoading } = useGetAlbumInfo(id as string);
+  const { data, isLoading } = useGetSingleAlbum(id as string);
   const scrollY = useSharedValue(0);
 
   const animatedStyles = useAnimatedStyle(() => ({
-    opacity: interpolate(scrollY.value, [0, 200], [1, 0], Extrapolation.CLAMP),
-    height: interpolate(
-      scrollY.value,
-      [0, HEADER_HEIGHT],
-      [HEADER_HEIGHT, 0],
-      Extrapolation.CLAMP,
-    ),
+    opacity: interpolate(scrollY.value, [0, 280], [0, 1], Extrapolation.CLAMP),
   }));
 
-  const animatedOpacity = useAnimatedStyle(() => ({
-    opacity: interpolate(
-      scrollY.value,
-      [0, HEADER_HEIGHT],
-      [0, 1],
-      Extrapolation.CLAMP,
-    ),
-  }));
+  if (isLoading) {
+    return <FullscreenLoading />;
+  }
 
-  return (
-    <SafeAreaView style={styles.container}>
-      <View style={styles.rowFlex}>
-        <BackCircleBtn />
-        <Animated.Text
-          numberOfLines={1}
-          textBreakStrategy="simple"
-          style={[styles.headerText, animatedOpacity]}
-        >
-          {data?.name}
-        </Animated.Text>
-        <View />
-      </View>
-      <Animated.View style={[styles.infoContainer, animatedStyles]}>
-        {isLoading ? (
-          <ActivityIndicator color={PRIMARY_COLOR} size={30} />
-        ) : (
-          <>
-            <View style={styles.img} />
-            <Text style={styles.speaker}>{data?.name}</Text>
-          </>
-        )}
-      </Animated.View>
-      <TracksList id={id as string} scrollY={scrollY} />
-    </SafeAreaView>
-  );
+  if (data) {
+    return (
+      <SafeAreaView style={styles.container}>
+        <View style={styles.header}>
+          <BackCircleBtn />
+          <Animated.Text
+            style={[styles.title, animatedStyles]}
+            numberOfLines={1}
+            textBreakStrategy="simple"
+            lineBreakMode="tail"
+          >
+            {data.info.name}
+          </Animated.Text>
+          <Pressable>
+            <AntDesign name="hearto" size={25} />
+          </Pressable>
+        </View>
+        <TracksList tracks={data.tracks} info={data.info} scrollY={scrollY} />
+      </SafeAreaView>
+    );
+  }
 };
 export default Album;
 const styles = StyleSheet.create({
@@ -72,30 +56,16 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: BG_COLOR,
   },
-  rowFlex: {
-    width: "100%",
+  header: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
     padding: 10,
-    backgroundColor: BG_COLOR,
   },
-  headerText: { width: "70%", fontWeight: "bold", fontSize: 16 },
-  infoContainer: {
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 8,
-  },
-  img: {
-    width: 120,
-    height: 120,
-    backgroundColor: "white",
-    borderRadius: 120,
-  },
-  speaker: {
+  title: {
     fontSize: 16,
-    paddingHorizontal: 10,
+    fontWeight: "500",
     textAlign: "center",
-    color: PRIMARY_COLOR,
+    width: "75%",
   },
 });

@@ -12,29 +12,18 @@ const Player = () => {
   const { selectedTrack: track, setSelectedTrack, trackArr } = useAppContext();
   const [showFloatingPlayer, setShowFloatingPlayer] = useState(true);
   const [playbackStatus, setPlaybackStatus] = useState<AVPlaybackStatus>();
-  const [isPlaying, setIsPlaying] = useState(true);
-  const [isMuted, setIsMuted] = useState(false);
 
   const toggleShowFloatingPlayer = () => {
     setShowFloatingPlayer((prev) => !prev);
   };
 
   const togglePlayPauseSound = async () => {
-    if (soundRef.current) {
-      if (isPlaying) {
+    if (soundRef.current && playbackStatus?.isLoaded) {
+      if (playbackStatus.isPlaying) {
         await soundRef.current.pauseAsync();
       } else {
         await soundRef.current.playAsync();
       }
-      setIsPlaying((prev) => !prev);
-    }
-  };
-
-  const toggleMute = async () => {
-    if (soundRef.current) {
-      const updated = !isMuted;
-      setIsMuted(updated);
-      await soundRef.current.setIsMutedAsync(updated);
     }
   };
 
@@ -98,9 +87,9 @@ const Player = () => {
         {showFloatingPlayer ? (
           <FloatingPlayer
             name={track.name}
-            speaker={track.speaker_name}
+            speaker={track.speaker.name}
             toggle={toggleShowFloatingPlayer}
-            isPlaying={isPlaying}
+            isPlaying={isLoaded ? playbackStatus.isPlaying : false}
             togglePlayPause={togglePlayPauseSound}
             isLoaded={isLoaded}
           />
@@ -113,14 +102,12 @@ const Player = () => {
             {playbackStatus && playbackStatus.isLoaded ? (
               <FullscreenPlayer
                 name={track.name}
-                speaker={track.speaker_name}
+                speaker={track.speaker.name}
                 toggle={toggleShowFloatingPlayer}
                 currentPos={playbackStatus.positionMillis}
                 totalDur={playbackStatus.durationMillis}
                 togglePlayPause={togglePlayPauseSound}
-                toggleMuted={toggleMute}
-                isMuted={isMuted}
-                isPlaying={isPlaying}
+                isPlaying={playbackStatus.isPlaying}
                 playFormPos={playFromCertainPos}
               />
             ) : (

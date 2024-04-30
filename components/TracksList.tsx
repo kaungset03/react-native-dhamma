@@ -1,11 +1,5 @@
 import { FlashList, ListRenderItem } from "@shopify/flash-list";
-import {
-  ActivityIndicator,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 import Animated, {
   SharedValue,
   useAnimatedScrollHandler,
@@ -13,103 +7,121 @@ import Animated, {
 
 import BlankFooter from "./ui/BlankFooter";
 import LineText from "./ui/LineText";
-import { PRIMARY_COLOR } from "../constants/constants";
 import useAppContext from "../context/AppContext";
-import useGetTracksByAlbum from "../hooks/useGetTracksByAlbum";
-import type { Track } from "../types/types";
+import type { Album, Track } from "../types/types";
 
 type TracksListProps = {
+  tracks: Track[];
+  info: Album;
   scrollY: SharedValue<number>;
-  id: string;
 };
+
+const HEADER_HEIGHT = 280;
 
 const AnimatedFlashList = Animated.createAnimatedComponent(FlashList);
 
-const TracksList = ({ scrollY, id }: TracksListProps) => {
+const TracksList = ({ tracks, info, scrollY }: TracksListProps) => {
   const { setSelectedTrack, setTrackArr } = useAppContext();
-  const { data, isLoading } = useGetTracksByAlbum(id);
-
   const scrollHandler = useAnimatedScrollHandler((e) => {
-    "use worklet";
     scrollY.value = e.contentOffset.y;
   });
 
-  const handleTrackToPlay = (item: Track) => {
-    if (data) {
-      setSelectedTrack(item);
-      setTrackArr(data);
-    }
+  const handleSelectTrack = (item: Track) => {
+    setSelectedTrack(item);
+    setTrackArr(tracks);
   };
 
   const renderItem: ListRenderItem<any> = ({ item, index }) => {
-    const { name, duration, speaker_name } = item;
     return (
-      <View style={styles.listItem}>
-        <Pressable
-          style={styles.innerListItem}
-          onPress={() => handleTrackToPlay(item)}
-        >
-          <View style={styles.info}>
-            <Text style={[styles.title, styles.track]}>{index + 1}</Text>
-            <View style={styles.textContainer}>
-              <LineText style={styles.title} numOfLine={1}>
-                {name.trim()}
-              </LineText>
-              <LineText numOfLine={1}>{speaker_name.trim()}</LineText>
-            </View>
+      <Pressable
+        style={[styles.rowFlex, styles.listItem]}
+        onPress={() => handleSelectTrack(item)}
+        android_ripple={{ color: "white" }}
+      >
+        <View style={styles.rowFlex}>
+          <Text style={styles.listNo}>{index + 1}</Text>
+          <View style={styles.infoContainer}>
+            <LineText numOfLine={1} style={styles.name}>
+              {item.name.trim()}
+            </LineText>
+            <LineText numOfLine={1}>{item.speaker.name.trim()}</LineText>
           </View>
-          <Text>{duration}</Text>
-        </Pressable>
+        </View>
+        <Text>{item.duration}</Text>
+      </Pressable>
+    );
+  };
+
+  const listHeader = () => {
+    return (
+      <View style={styles.header}>
+        <View style={styles.img} />
+        <View style={styles.infoContainer}>
+          <Text style={[styles.name, styles.speaker]}>{info.name}</Text>
+          <Text style={styles.speaker}>{info.speaker.name}</Text>
+        </View>
       </View>
     );
   };
 
-  if (isLoading) {
-    return (
-      <View>
-        <ActivityIndicator color={PRIMARY_COLOR} size={30} />
-      </View>
-    );
-  }
-  if (data) {
-    return (
+  return (
+    <View style={styles.container}>
       <AnimatedFlashList
+        data={tracks}
         onScroll={scrollHandler}
-        data={data}
         renderItem={renderItem}
-        estimatedItemSize={55}
-        ListFooterComponent={() => <BlankFooter number={5} />}
+        ListHeaderComponent={listHeader}
+        ListFooterComponent={BlankFooter}
+        estimatedItemSize={77}
         showsVerticalScrollIndicator={false}
       />
-    );
-  }
+    </View>
+  );
 };
 export default TracksList;
+
 const styles = StyleSheet.create({
-  listItem: {
+  container: {
     width: "100%",
-    height: 55,
+    flex: 1,
   },
-  innerListItem: {
-    width: "100%",
-    height: "100%",
+  rowFlex: {
     flexDirection: "row",
     alignItems: "center",
+  },
+  header: {
+    width: "100%",
+    height: HEADER_HEIGHT,
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 10,
+  },
+  img: {
+    width: 150,
+    height: 150,
+    borderRadius: 150,
+    backgroundColor: "white",
+  },
+  listItem: {
+    width: "100%",
+    paddingVertical: 10,
+    paddingRight: 10,
     justifyContent: "space-between",
-    paddingHorizontal: 6,
   },
-  info: { flexDirection: "row", alignItems: "center", gap: 5 },
-  track: {
-    width: 25,
-    textAlign: "center",
-    fontSize: 18,
-  },
-  title: {
-    fontWeight: "bold",
-    color: PRIMARY_COLOR,
+  listNo: {
+    width: 35,
+    fontWeight: "500",
     fontSize: 16,
+    textAlign: "center",
   },
-  textContainer: {
+  infoContainer: {
     width: "80%",
+  },
+  name: {
+    fontSize: 16,
+    fontWeight: "500",
+  },
+  speaker: {
+    textAlign: "center",
   },
 });
