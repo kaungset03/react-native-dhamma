@@ -1,10 +1,16 @@
 import { FlashList } from "@shopify/flash-list";
 import { Link } from "expo-router";
-import { ActivityIndicator, Pressable, StyleSheet, View } from "react-native";
+import {
+  ActivityIndicator,
+  Image,
+  Pressable,
+  StyleSheet,
+  View,
+} from "react-native";
 
 import BlankFooter from "./ui/BlankFooter";
 import LineText from "./ui/LineText";
-import { PRIMARY_COLOR } from "../constants/constants";
+import { PRIMARY_COLOR, THUMBNAIL_URL } from "../constants/constants";
 import useGetAllAlbums from "../hooks/useGetAllAlbums";
 import type { Album } from "../types/types";
 
@@ -15,7 +21,15 @@ const AlbumsList = () => {
       <View style={styles.listItem}>
         <Link href={`/albums/${item.id}`} asChild>
           <Pressable style={styles.innerItem}>
-            <View style={styles.img} />
+            <View style={styles.imgContainer}>
+              <Image
+                style={styles.img}
+                source={{
+                  uri: `${THUMBNAIL_URL}/${item.id}`,
+                }}
+                alt={item.speaker.name}
+              />
+            </View>
             <LineText numOfLine={1} style={styles.listText}>
               {item.name}
             </LineText>
@@ -35,19 +49,24 @@ const AlbumsList = () => {
 
   if (data) {
     return (
-      <FlashList
-        data={data}
-        estimatedItemSize={200}
-        renderItem={renderItem}
-        numColumns={2}
-        showsVerticalScrollIndicator={false}
-        ListFooterComponent={BlankFooter}
-      />
+      <View style={styles.container}>
+        <FlashList
+          data={data}
+          estimatedItemSize={200}
+          renderItem={renderItem}
+          numColumns={2}
+          showsVerticalScrollIndicator={false}
+          ListFooterComponent={BlankFooter}
+        />
+      </View>
     );
   }
 };
 export default AlbumsList;
 const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
   listItem: {
     width: "100%",
     aspectRatio: 1 / 1,
@@ -60,11 +79,16 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: 2,
   },
-  img: {
+  imgContainer: {
     width: "85%",
     height: "85%",
     borderRadius: 200,
-    backgroundColor: PRIMARY_COLOR,
+  },
+  img: {
+    width: "100%",
+    height: "100%",
+    objectFit: "cover",
+    borderRadius: 200,
   },
   listText: {
     color: PRIMARY_COLOR,

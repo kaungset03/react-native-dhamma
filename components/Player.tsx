@@ -101,8 +101,7 @@ const Player = () => {
           >
             {playbackStatus && playbackStatus.isLoaded ? (
               <FullscreenPlayer
-                name={track.name}
-                speaker={track.speaker.name}
+                track={track}
                 toggle={toggleShowFloatingPlayer}
                 currentPos={playbackStatus.positionMillis}
                 totalDur={playbackStatus.durationMillis}

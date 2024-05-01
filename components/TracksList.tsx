@@ -1,5 +1,5 @@
 import { FlashList, ListRenderItem } from "@shopify/flash-list";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 import Animated, {
   SharedValue,
   useAnimatedScrollHandler,
@@ -7,6 +7,7 @@ import Animated, {
 
 import BlankFooter from "./ui/BlankFooter";
 import LineText from "./ui/LineText";
+import { THUMBNAIL_URL } from "../constants/constants";
 import useAppContext from "../context/AppContext";
 import type { Album, Track } from "../types/types";
 
@@ -55,11 +56,16 @@ const TracksList = ({ tracks, info, scrollY }: TracksListProps) => {
   const listHeader = () => {
     return (
       <View style={styles.header}>
-        <View style={styles.img} />
-        <View style={styles.infoContainer}>
-          <Text style={[styles.name, styles.speaker]}>{info.name}</Text>
-          <Text style={styles.speaker}>{info.speaker.name}</Text>
+        <View style={styles.imgContainer}>
+          <Image
+            style={styles.img}
+            source={{
+              uri: `${THUMBNAIL_URL}/${tracks[0].album.id}`,
+            }}
+            alt={tracks[0].album.name}
+          />
         </View>
+        <Text style={[styles.listNo, styles.name]}>{info.name}</Text>
       </View>
     );
   };
@@ -96,11 +102,16 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     gap: 10,
   },
-  img: {
+  imgContainer: {
     width: 150,
     height: 150,
     borderRadius: 150,
-    backgroundColor: "white",
+  },
+  img: {
+    width: "100%",
+    height: "100%",
+    borderRadius: 150,
+    objectFit: "cover",
   },
   listItem: {
     width: "100%",
@@ -110,6 +121,7 @@ const styles = StyleSheet.create({
   },
   listNo: {
     width: 35,
+    padding: 10,
     fontWeight: "500",
     fontSize: 16,
     textAlign: "center",
@@ -120,8 +132,6 @@ const styles = StyleSheet.create({
   name: {
     fontSize: 16,
     fontWeight: "500",
-  },
-  speaker: {
-    textAlign: "center",
+    width: "100%",
   },
 });

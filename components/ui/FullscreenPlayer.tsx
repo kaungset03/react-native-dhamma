@@ -1,15 +1,19 @@
 import { Entypo } from "@expo/vector-icons";
 import Slider from "@react-native-community/slider";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 
 import LineText from "./LineText";
 import PlayerControls from "./PlayerControls";
-import { BG_COLOR, PRIMARY_COLOR } from "../../constants/constants";
+import {
+  BG_COLOR,
+  PRIMARY_COLOR,
+  THUMBNAIL_URL,
+} from "../../constants/constants";
 import { formatTime } from "../../helpers";
+import { Track } from "../../types/types";
 
 type FullscreenPlayerProps = {
-  name: string;
-  speaker: string;
+  track: Track;
   toggle: () => void;
   currentPos: number;
   totalDur: number | undefined;
@@ -19,8 +23,7 @@ type FullscreenPlayerProps = {
 };
 
 const FullscreenPlayer = ({
-  name,
-  speaker,
+  track,
   toggle,
   currentPos,
   totalDur,
@@ -35,16 +38,23 @@ const FullscreenPlayer = ({
           <Entypo name="chevron-down" size={25} color={PRIMARY_COLOR} />
         </Pressable>
         <LineText style={styles.title} numOfLine={1}>
-          {name}
+          {track.name}
         </LineText>
         <Entypo name="heart-outlined" size={25} color={PRIMARY_COLOR} />
       </View>
       <View style={styles.player}>
         <View style={styles.infoContainer}>
-          <View style={styles.img} />
+          <View style={styles.imgContainer}>
+            <Image
+              style={styles.img}
+              source={{ uri: `${THUMBNAIL_URL}/${track.album.id}` }}
+            />
+          </View>
           <View style={styles.speakerContainer}>
-            <Text style={styles.title}>{name}</Text>
-            <Text style={[styles.title, styles.speaker]}>{speaker}</Text>
+            <Text style={styles.title}>{track.name}</Text>
+            <Text style={[styles.title, styles.speaker]}>
+              {track.speaker.name}
+            </Text>
           </View>
         </View>
         <View>
@@ -88,17 +98,22 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: 15,
   },
-  img: {
+  imgContainer: {
     width: "75%",
     maxWidth: 300,
     aspectRatio: 1 / 1,
-    backgroundColor: PRIMARY_COLOR,
+    borderRadius: 10,
+  },
+  img: {
+    width: "100%",
+    height: "100%",
+    objectFit: "cover",
     borderRadius: 10,
   },
   speakerContainer: {
     alignItems: "center",
     gap: 8,
-    width: "95%",
+    width: "100%",
   },
   speaker: {
     fontSize: 14,
