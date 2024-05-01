@@ -1,12 +1,12 @@
 {
   "expo": {
-    "name": "expo-router-mp3",
-    "slug": "expo-router-mp3",
-    "scheme": "my-mp3-player",
+    "name": "Dhamma Audio",
+    "slug": "dhamma-audio",
+    "scheme": "dhamma-audio-player",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
     "splash": {
       "image": "./assets/splash.png",
       "resizeMode": "contain",
@@ -23,13 +23,22 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "package": "com.erke312000.exporoutermp3"
+      "package": "com.erke312000.dhammaaudiomp3"
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
       "expo-router"
-    ]
+    ],
+    "extra": {
+      "router": {
+        "origin": false
+      },
+      "eas": {
+        "projectId": "f2381cdc-6609-4af3-b38e-0df3ac42717e"
+      }
+    },
+    "owner": "erke312000"
   }
 }
