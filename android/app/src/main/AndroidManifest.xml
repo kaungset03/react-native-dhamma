@@ -27,8 +27,6 @@
         <action android:name="android.intent.action.VIEW"/>
         <category android:name="android.intent.category.DEFAULT"/>
         <category android:name="android.intent.category.BROWSABLE"/>
-        <data android:scheme="my-mp3-player"/>
-        <data android:scheme="com.erke312000.exporoutermp3"/>
         <data android:scheme="dhamma-audio-player"/>
         <data android:scheme="com.erke312000.dhammaaudiomp3"/>
       </intent-filter>
