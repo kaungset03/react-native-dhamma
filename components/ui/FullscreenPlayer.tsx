@@ -47,6 +47,8 @@ const FullscreenPlayer = ({
           <View style={styles.imgContainer}>
             <Image
               style={styles.img}
+              resizeMode="cover"
+              resizeMethod="resize"
               source={{ uri: `${THUMBNAIL_URL}/${track.album.id}` }}
             />
           </View>
@@ -107,7 +109,6 @@ const styles = StyleSheet.create({
   img: {
     width: "100%",
     height: "100%",
-    objectFit: "cover",
     borderRadius: 10,
   },
   speakerContainer: {

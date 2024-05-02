@@ -6,8 +6,7 @@ const StackLayout = () => {
       screenOptions={{
         headerShown: false,
         presentation: "card",
-        animation: "slide_from_bottom",
-        animationDuration: 300,
+        animation: "ios",
       }}
     >
       <Stack.Screen name="index" />

@@ -8,6 +8,7 @@ import {
   View,
 } from "react-native";
 
+import ErrorScreen from "./ErrorScreen";
 import BlankFooter from "./ui/BlankFooter";
 import LineText from "./ui/LineText";
 import { PRIMARY_COLOR, THUMBNAIL_URL } from "../constants/constants";
@@ -15,7 +16,12 @@ import useGetAllAlbums from "../hooks/useGetAllAlbums";
 import type { Album } from "../types/types";
 
 const AlbumsList = () => {
-  const { data, isLoading } = useGetAllAlbums();
+  const { data, isLoading, error, refetch } = useGetAllAlbums();
+
+  const retry = () => {
+    refetch();
+  };
+
   const renderItem = ({ item }: { item: Album }) => {
     return (
       <View style={styles.listItem}>
@@ -45,6 +51,10 @@ const AlbumsList = () => {
         <ActivityIndicator size={30} color={PRIMARY_COLOR} />
       </View>
     );
+  }
+
+  if (error) {
+    return <ErrorScreen retry={retry} />;
   }
 
   if (data) {

@@ -103,14 +103,14 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   imgContainer: {
-    width: 150,
-    height: 150,
-    borderRadius: 150,
+    width: 180,
+    height: 180,
+    borderRadius: 100,
   },
   img: {
     width: "100%",
     height: "100%",
-    borderRadius: 150,
+    borderRadius: 100,
     objectFit: "cover",
   },
   listItem: {
@@ -121,7 +121,6 @@ const styles = StyleSheet.create({
   },
   listNo: {
     width: 35,
-    padding: 10,
     fontWeight: "500",
     fontSize: 16,
     textAlign: "center",
@@ -132,6 +131,6 @@ const styles = StyleSheet.create({
   name: {
     fontSize: 16,
     fontWeight: "500",
-    width: "100%",
+    width: "90%",
   },
 });
