@@ -41,7 +41,7 @@ const Player = () => {
           playsInSilentModeIOS: true,
           interruptionModeAndroid: InterruptionModeAndroid.DuckOthers,
           shouldDuckAndroid: true,
-          playThroughEarpieceAndroid: true,
+          playThroughEarpieceAndroid: false,
         });
         try {
           const { sound } = await Audio.Sound.createAsync(
